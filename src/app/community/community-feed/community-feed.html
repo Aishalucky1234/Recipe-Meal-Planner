@@ -1,12 +1,143 @@
 
 <div class="community-page">
+
   <header class="community-header">
     <h1>Community</h1>
     <p>Discover recipes and share your cooking inspiration.</p>
+
+    <button
+      type="button"
+      class="share-recipe-btn"
+      (click)="showForm = !showForm">
+      + Share Your Recipe
+    </button>
   </header>
 
+  <!-- Share Recipe Form -->
+  <section class="share-form" *ngIf="showForm">
+    <h2>Share Your Recipe</h2>
+
+    <form (ngSubmit)="shareRecipe()">
+
+      <label>Recipe Name</label>
+      <input
+        type="text"
+        name="recipeName"
+        [(ngModel)]="newRecipe.name"
+        placeholder="Enter recipe name"
+        required>
+
+      <label>Ingredients</label>
+      <textarea
+        name="ingredients"
+        [(ngModel)]="newRecipe.ingredients"
+        placeholder="Enter ingredients"
+        required></textarea>
+
+      <label>Instructions</label>
+      <textarea
+        name="instructions"
+        [(ngModel)]="newRecipe.instructions"
+        placeholder="Explain how to prepare your recipe"
+        required></textarea>
+
+      <label>Recipe Photo</label>
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onImageSelected($event)">
+
+      <div class="form-actions">
+        <button type="submit" class="share-recipe-btn">
+          Share Recipe
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="showForm = false">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Community Feed -->
   <section class="community-feed">
     <h2>Community Feed</h2>
     <p>See what other food lovers are sharing.</p>
+
+    <div class="recipe-posts">
+
+      <article class="recipe-card" *ngFor="let recipe of recipes">
+
+        <div class="recipe-image">
+          <img
+            *ngIf="recipe.image"
+            [src]="recipe.image"
+            [alt]="recipe.name">
+
+          <span *ngIf="!recipe.image">{{ recipe.emoji }}</span>
+        </div>
+
+        <div class="recipe-details">
+          <h3>{{ recipe.name }}</h3>
+
+          <p class="recipe-author">👤 {{ recipe.author }}</p>
+
+          <p>{{ recipe.description }}</p>
+
+          <div class="recipe-actions">
+            <button
+              type="button"
+              (click)="toggleLike(recipe)"
+              [class.liked]="recipe.isLiked">
+              ❤️ {{ recipe.likes }} Likes
+            </button>
+
+            <button
+              type="button"
+              (click)="recipe.showComments = !recipe.showComments">
+              💬 {{ recipe.comments }} Comments
+            </button>
+          </div>
+
+          <!-- Comments Section -->
+          <div class="comments-section" *ngIf="recipe.showComments">
+
+            <h4>Comments</h4>
+
+            <!-- Display Existing Comments -->
+            <div *ngIf="recipe.commentList.length > 0">
+              <p *ngFor="let comment of recipe.commentList">
+                {{ comment }}
+              </p>
+            </div>
+
+            <p *ngIf="recipe.commentList.length === 0">
+              No comments yet.
+            </p>
+
+            <!-- Write a Comment -->
+            <textarea
+              [(ngModel)]="recipe.newComment"
+              [ngModelOptions]="{standalone: true}"
+              placeholder="Write your comment...">
+            </textarea>
+
+            <button
+              type="button"
+              (click)="addComment(recipe)">
+              Post Comment
+            </button>
+
+          </div>
+
+        </div>
+      </article>
+
+    </div>
   </section>
+
 </div>
