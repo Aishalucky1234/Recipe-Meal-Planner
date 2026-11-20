@@ -37,7 +37,7 @@ export class CommunityFeed {
       image: '',
       emoji: '🍕',
       likes: 12,
-      comments: 4,
+      comments: 0,
       isLiked: false,
       showComments: false,
       commentList: [],
@@ -52,7 +52,7 @@ export class CommunityFeed {
       image: '',
       emoji: '🍝',
       likes: 8,
-      comments: 2,
+      comments: 0,
       isLiked: false,
       showComments: false,
       commentList: [],
@@ -144,7 +144,7 @@ export class CommunityFeed {
 
     recipe.commentList.push(recipe.newComment.trim());
 
-    recipe.comments++;
+    recipe.comments = recipe.commentList.length;
 
     recipe.newComment = '';
   }
