@@ -66,10 +66,18 @@
   <!-- Community Feed -->
   <section class="community-feed">
     <h2>Community Feed</h2>
-    <p>See what other food lovers are sharing.</p>
+    <p *ngIf="recipes.length > 0">
+  See what other food lovers are sharing.
+</p>
 
     <div class="recipe-posts">
 
+      <!-- Empty Feed Message -->
+      <p *ngIf="recipes.length === 0" class="empty-feed">
+        No recipes shared yet. Be the first to share one!
+      </p>
+
+      <!-- Recipe Cards -->
       <article class="recipe-card" *ngFor="let recipe of recipes">
 
         <div class="recipe-image">
@@ -86,8 +94,7 @@
 
           <p class="recipe-author">👤 {{ recipe.author }}</p>
 
-          <p>{{ recipe.description }}</p>
-
+          
           <!-- Recipe Ingredients -->
           <div class="recipe-ingredients">
             <strong>Ingredients:</strong>
@@ -100,6 +107,7 @@
             <p>{{ recipe.instructions }}</p>
           </div>
 
+          <!-- Likes and Comments -->
           <div class="recipe-actions">
             <button
               type="button"
@@ -120,7 +128,6 @@
 
             <h4>Comments</h4>
 
-            <!-- Display Existing Comments -->
             <div *ngIf="recipe.commentList.length > 0">
               <p *ngFor="let comment of recipe.commentList">
                 {{ comment }}
@@ -131,7 +138,6 @@
               No comments yet.
             </p>
 
-            <!-- Write a Comment -->
             <textarea
               [(ngModel)]="recipe.newComment"
               [ngModelOptions]="{standalone: true}"

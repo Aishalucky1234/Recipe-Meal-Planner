@@ -28,36 +28,7 @@ export class CommunityFeed {
   showForm = false;
 
   recipes: Recipe[] = [
-    {
-      name: 'Homemade Pizza',
-      author: 'Ahmed',
-      description: 'A delicious homemade pizza to enjoy with family and friends!',
-      ingredients: 'Flour, cheese, tomato sauce',
-      instructions: 'Prepare the dough and add your toppings.',
-      image: '',
-      emoji: '🍕',
-      likes: 12,
-      comments: 0,
-      isLiked: false,
-      showComments: false,
-      commentList: [],
-      newComment: ''
-    },
-    {
-      name: 'Chicken Pasta',
-      author: 'Ali',
-      description: 'Creamy chicken pasta with a delicious homemade sauce!',
-      ingredients: 'Chicken, pasta, cream',
-      instructions: 'Cook the pasta and prepare the chicken sauce.',
-      image: '',
-      emoji: '🍝',
-      likes: 8,
-      comments: 0,
-      isLiked: false,
-      showComments: false,
-      commentList: [],
-      newComment: ''
-    }
+   
   ];
 
   newRecipe = {
