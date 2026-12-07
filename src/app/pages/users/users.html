@@ -1,0 +1,97 @@
+
+<div class="users-page">
+
+  <div class="users-container">
+
+    <h1>Discover People</h1>
+
+    <p class="users-subtitle">
+      Find people and connect with the FreshBite community.
+    </p>
+
+    <!-- Search -->
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search by username or email..."
+        [(ngModel)]="searchText"
+      >
+    </div>
+
+    <!-- Messages -->
+    <p class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <!-- Loading -->
+    <div class="loading-message" *ngIf="isLoading">
+      Loading users...
+    </div>
+
+    <!-- Users List -->
+    <div class="users-grid" *ngIf="!isLoading">
+
+      <div class="user-card" *ngFor="let user of filteredUsers">
+
+        <div class="user-avatar">
+          <img
+            *ngIf="user.profilePicture"
+            [src]="user.profilePicture"
+            alt="Profile picture"
+          >
+
+          <span *ngIf="!user.profilePicture">
+            👤
+          </span>
+        </div>
+
+        <h3>{{ user.username || 'FreshBite User' }}</h3>
+
+        <p class="user-email">
+          {{ user.email }}
+        </p>
+
+        <button
+          type="button"
+          [class.following-button]="followingIds[user.uid]"
+          [class.follow-button]="!followingIds[user.uid]"
+          [disabled]="updatingUserId === user.uid"
+          (click)="toggleFollow(user)"
+        >
+          <span *ngIf="updatingUserId === user.uid">
+            Please wait...
+          </span>
+
+          <span *ngIf="updatingUserId !== user.uid">
+            {{ followingIds[user.uid] ? 'Unfollow' : 'Follow' }}
+          </span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- No Users -->
+    <div
+      class="empty-users"
+      *ngIf="!isLoading && filteredUsers.length === 0"
+    >
+      <span>👥</span>
+
+      <p *ngIf="users.length === 0">
+        No other users have registered yet.
+      </p>
+
+      <p *ngIf="users.length > 0">
+        No users match your search.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
