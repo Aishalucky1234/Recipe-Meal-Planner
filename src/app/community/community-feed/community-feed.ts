@@ -36,6 +36,21 @@ export class CommunityFeed implements OnInit {
 
   newRecipeImage = '';
 
+  followingAuthors: string[] = [];
+
+toggleFollow(author: string): void {
+  if (this.followingAuthors.includes(author)) {
+    this.followingAuthors = this.followingAuthors.filter(
+      name => name !== author
+    );
+  } else {
+    this.followingAuthors.push(author);
+  }
+}
+
+isFollowing(author: string): boolean {
+  return this.followingAuthors.includes(author);
+}
   // Dependency Injection
   constructor(private communityService: CommunityService) {}
 
@@ -115,5 +130,13 @@ export class CommunityFeed implements OnInit {
       alert('Please write a comment first.');
     }
   }
+  submitReview(recipe: Recipe): void {
+
+  const reviewAdded = this.communityService.addReview(recipe);
+
+  if (!reviewAdded) {
+    alert('Please select a rating and write a review.');
+  }
+}
 
 }

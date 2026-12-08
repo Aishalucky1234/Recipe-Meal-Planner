@@ -108,7 +108,14 @@
           <h3>{{ recipe.name }}</h3>
 
           <p class="recipe-author">👤 {{ recipe.author }}</p>
+<button
+  type="button"
+  class="follow-btn"
+  (click)="toggleFollow(recipe.author)">
 
+  {{ isFollowing(recipe.author) ? 'Following' : 'Follow' }}
+
+</button>
           <!-- Recipe Ingredients -->
           <div class="recipe-ingredients">
             <strong>Ingredients:</strong>
@@ -120,6 +127,69 @@
             <strong>Instructions:</strong>
             <p>{{ recipe.instructions }}</p>
           </div>
+
+<!-- Ratings and Reviews -->
+<div class="rating-section">
+
+  <h4>Rate this Recipe</h4>
+
+  <!-- 5 Star Rating -->
+  <div class="star-rating">
+    <button
+      type="button"
+      *ngFor="let star of [1, 2, 3, 4, 5]"
+      [class.active]="star <= recipe.selectedRating"
+      (click)="recipe.selectedRating = star">
+      ★
+    </button>
+  </div>
+
+  <!-- Average Rating -->
+  <p *ngIf="recipe.reviews.length > 0">
+    Average Rating:
+    {{ recipe.averageRating | number:'1.1-1' }} / 5
+    ({{ recipe.reviews.length }} Reviews)
+  </p>
+
+  <!-- Write Review -->
+  <h4>Write a Review</h4>
+
+  <textarea
+    [(ngModel)]="recipe.newReview"
+    [ngModelOptions]="{standalone: true}"
+    placeholder="Write your experience with this recipe...">
+  </textarea>
+
+  <button
+    type="button"
+    class="submit-review-btn"
+    (click)="submitReview(recipe)">
+    Submit Review
+  </button>
+
+  <!-- Display Reviews -->
+  <div class="review-list" *ngIf="recipe.reviews.length > 0">
+
+    <h4>Reviews</h4>
+
+    <div class="review-item" *ngFor="let review of recipe.reviews">
+
+      <strong>{{ review.author }}</strong>
+
+      <div class="review-stars">
+        <span *ngFor="let star of [1, 2, 3, 4, 5]"
+          [class.active]="star <= review.rating">
+          ★
+        </span>
+      </div>
+
+      <p>{{ review.comment }}</p>
+
+    </div>
+
+  </div>
+
+</div>
 
           <!-- Likes and Comments -->
           <div class="recipe-actions">

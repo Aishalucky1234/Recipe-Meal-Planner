@@ -1,6 +1,12 @@
 
 import { Injectable } from '@angular/core';
 
+export interface Review {
+  author: string;
+  rating: number;
+  comment: string;
+}
+
 export interface Recipe {
   name: string;
   author: string;
@@ -15,6 +21,12 @@ export interface Recipe {
   showComments: boolean;
   commentList: string[];
   newComment: string;
+
+  // Ratings and Reviews
+  reviews: Review[];
+  averageRating: number;
+  selectedRating: number;
+  newReview: string;
 }
 
 @Injectable({
@@ -28,8 +40,16 @@ export class CommunityService {
     return this.recipes;
   }
 
-  addRecipe(recipe: Recipe): void {
-    this.recipes.unshift(recipe);
+  addRecipe(
+    recipe: Omit<Recipe, 'reviews' | 'averageRating' | 'selectedRating' | 'newReview'>
+  ): void {
+    this.recipes.unshift({
+      ...recipe,
+      reviews: [],
+      averageRating: 0,
+      selectedRating: 0,
+      newReview: ''
+    });
   }
 
   toggleLike(recipe: Recipe): void {
@@ -50,6 +70,34 @@ export class CommunityService {
     recipe.commentList.push(recipe.newComment.trim());
     recipe.comments = recipe.commentList.length;
     recipe.newComment = '';
+
+    return true;
+  }
+
+  addReview(recipe: Recipe): boolean {
+    if (
+      recipe.selectedRating < 1 ||
+      recipe.selectedRating > 5 ||
+      !recipe.newReview.trim()
+    ) {
+      return false;
+    }
+
+    recipe.reviews.push({
+      author: 'You',
+      rating: recipe.selectedRating,
+      comment: recipe.newReview.trim()
+    });
+
+    const totalRating = recipe.reviews.reduce(
+      (total, review) => total + review.rating,
+      0
+    );
+
+    recipe.averageRating = totalRating / recipe.reviews.length;
+
+    recipe.selectedRating = 0;
+    recipe.newReview = '';
 
     return true;
   }
