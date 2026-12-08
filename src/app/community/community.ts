@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 
 export interface Review {
@@ -22,11 +21,11 @@ export interface Recipe {
   commentList: string[];
   newComment: string;
 
-  // Ratings and Reviews
   reviews: Review[];
   averageRating: number;
   selectedRating: number;
   newReview: string;
+  showReviewForm: boolean;
 }
 
 @Injectable({
@@ -41,14 +40,22 @@ export class CommunityService {
   }
 
   addRecipe(
-    recipe: Omit<Recipe, 'reviews' | 'averageRating' | 'selectedRating' | 'newReview'>
+    recipe: Omit<Recipe,
+      'reviews' |
+      'averageRating' |
+      'selectedRating' |
+      'newReview' |
+      'showReviewForm'
+    >
   ): void {
+
     this.recipes.unshift({
       ...recipe,
       reviews: [],
       averageRating: 0,
       selectedRating: 0,
-      newReview: ''
+      newReview: '',
+      showReviewForm: false
     });
   }
 

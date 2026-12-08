@@ -107,15 +107,20 @@
         <div class="recipe-details">
           <h3>{{ recipe.name }}</h3>
 
-          <p class="recipe-author">👤 {{ recipe.author }}</p>
-<button
-  type="button"
-  class="follow-btn"
-  (click)="toggleFollow(recipe.author)">
+          <div class="recipe-author-row">
 
-  {{ isFollowing(recipe.author) ? 'Following' : 'Follow' }}
+  <p class="recipe-author">👤 {{ recipe.author }}</p>
 
-</button>
+  <button
+    type="button"
+    class="follow-btn"
+    (click)="toggleFollow(recipe.author)">
+
+    {{ isFollowing(recipe.author) ? 'Following' : 'Follow' }}
+
+  </button>
+
+</div>
           <!-- Recipe Ingredients -->
           <div class="recipe-ingredients">
             <strong>Ingredients:</strong>
@@ -128,12 +133,13 @@
             <p>{{ recipe.instructions }}</p>
           </div>
 
+
 <!-- Ratings and Reviews -->
 <div class="rating-section">
 
   <h4>Rate this Recipe</h4>
 
-  <!-- 5 Star Rating -->
+  <!-- 5 Star Rating: Always Visible -->
   <div class="star-rating">
     <button
       type="button"
@@ -144,40 +150,59 @@
     </button>
   </div>
 
-  <!-- Average Rating -->
-  <p *ngIf="recipe.reviews.length > 0">
+  <!-- Average Rating: Always Visible -->
+  <p>
     Average Rating:
     {{ recipe.averageRating | number:'1.1-1' }} / 5
     ({{ recipe.reviews.length }} Reviews)
   </p>
 
-  <!-- Write Review -->
-  <h4>Write a Review</h4>
-
-  <textarea
-    [(ngModel)]="recipe.newReview"
-    [ngModelOptions]="{standalone: true}"
-    placeholder="Write your experience with this recipe...">
-  </textarea>
-
+  <!-- Write a Review Button -->
   <button
     type="button"
-    class="submit-review-btn"
-    (click)="submitReview(recipe)">
-    Submit Review
+    class="write-review-btn"
+    (click)="recipe.showReviewForm = !recipe.showReviewForm">
+
+    {{ recipe.showReviewForm ? 'Cancel Review' : 'Write a Review' }}
+
   </button>
 
-  <!-- Display Reviews -->
-  <div class="review-list" *ngIf="recipe.reviews.length > 0">
+  <!-- Review Form: Only Appears When Clicked -->
+  <div class="write-review-form" *ngIf="recipe.showReviewForm">
 
-    <h4>Reviews</h4>
+    <textarea
+      [(ngModel)]="recipe.newReview"
+      [ngModelOptions]="{standalone: true}"
+      placeholder="Write your experience with this recipe...">
+    </textarea>
 
-    <div class="review-item" *ngFor="let review of recipe.reviews">
+    <button
+      type="button"
+      class="submit-review-btn"
+      (click)="submitReview(recipe)">
+      Submit Review
+    </button>
+
+  </div>
+
+  <!-- Ratings & Reviews: Always Visible -->
+  <div class="review-list">
+
+    <h4>Ratings & Reviews</h4>
+
+    <p *ngIf="recipe.reviews.length === 0">
+      No reviews yet.
+    </p>
+
+    <div
+      class="review-item"
+      *ngFor="let review of recipe.reviews">
 
       <strong>{{ review.author }}</strong>
 
       <div class="review-stars">
-        <span *ngFor="let star of [1, 2, 3, 4, 5]"
+        <span
+          *ngFor="let star of [1, 2, 3, 4, 5]"
           [class.active]="star <= review.rating">
           ★
         </span>

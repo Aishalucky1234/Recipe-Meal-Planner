@@ -1,9 +1,7 @@
-
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-
-// Connect Community Component to Community Service
 import { CommunityService, Recipe } from '../community';
+
 @Component({
   selector: 'app-community-feed',
   standalone: false,
@@ -38,23 +36,22 @@ export class CommunityFeed implements OnInit {
 
   followingAuthors: string[] = [];
 
-toggleFollow(author: string): void {
-  if (this.followingAuthors.includes(author)) {
-    this.followingAuthors = this.followingAuthors.filter(
-      name => name !== author
-    );
-  } else {
-    this.followingAuthors.push(author);
+  toggleFollow(author: string): void {
+    if (this.followingAuthors.includes(author)) {
+      this.followingAuthors = this.followingAuthors.filter(
+        name => name !== author
+      );
+    } else {
+      this.followingAuthors.push(author);
+    }
   }
-}
 
-isFollowing(author: string): boolean {
-  return this.followingAuthors.includes(author);
-}
-  // Dependency Injection
+  isFollowing(author: string): boolean {
+    return this.followingAuthors.includes(author);
+  }
+
   constructor(private communityService: CommunityService) {}
 
-  // Load recipes from Community Service
   ngOnInit(): void {
     this.recipes = this.communityService.getRecipes();
   }
@@ -93,7 +90,6 @@ isFollowing(author: string): boolean {
 
     const recipeData = this.recipeForm.getRawValue();
 
-    // Send new recipe to Community Service
     this.communityService.addRecipe({
       name: recipeData.name.trim(),
       author: 'You',
@@ -116,12 +112,10 @@ isFollowing(author: string): boolean {
     this.showForm = false;
   }
 
-  // Send like action to Community Service
   toggleLike(recipe: Recipe): void {
     this.communityService.toggleLike(recipe);
   }
 
-  // Send comment action to Community Service
   addComment(recipe: Recipe): void {
 
     const commentAdded = this.communityService.addComment(recipe);
@@ -130,13 +124,16 @@ isFollowing(author: string): boolean {
       alert('Please write a comment first.');
     }
   }
+
   submitReview(recipe: Recipe): void {
 
-  const reviewAdded = this.communityService.addReview(recipe);
+    const reviewAdded = this.communityService.addReview(recipe);
 
-  if (!reviewAdded) {
-    alert('Please select a rating and write a review.');
+    if (!reviewAdded) {
+      alert('Please select a rating and write a review.');
+    } else {
+      recipe.showReviewForm = false;
+    }
   }
-}
 
 }

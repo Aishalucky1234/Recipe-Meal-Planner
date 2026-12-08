@@ -423,20 +423,32 @@
   }
 }
   /* Follow Button */
-.follow-btn {
-  background: #d97706;
-  color: white;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 8px;
-  transition: background 0.3s ease;
+.recipe-author-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
 
-  &:hover {
-    background: #b45309;
+  .recipe-author {
+    margin: 0;
+  }
+
+  .follow-btn {
+    background: #d97706;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: #b45309;
+    }
   }
 }
 
