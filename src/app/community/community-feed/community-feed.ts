@@ -1,45 +1,33 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
-interface Recipe {
-  name: string;
-  author: string;
-  description: string;
-  ingredients: string;
-  instructions: string;
-  image: string;
-  emoji: string;
-  likes: number;
-  comments: number;
-  isLiked: boolean;
-  showComments: boolean;
-  commentList: string[];
-  newComment: string;
-}
-
+// Connect Community Component to Community Service
+import { CommunityService, Recipe } from '../community';
 @Component({
   selector: 'app-community-feed',
   standalone: false,
   templateUrl: './community-feed.html',
   styleUrl: './community-feed.less'
 })
-export class CommunityFeed {
+export class CommunityFeed implements OnInit {
 
   showForm = false;
 
   recipes: Recipe[] = [];
 
-  // Reactive Form
   recipeForm = new FormGroup({
+
     name: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.pattern(/\S/)]
     }),
+
     ingredients: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.pattern(/\S/)]
     }),
+
     instructions: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.pattern(/\S/)]
@@ -47,6 +35,14 @@ export class CommunityFeed {
   });
 
   newRecipeImage = '';
+
+  // Dependency Injection
+  constructor(private communityService: CommunityService) {}
+
+  // Load recipes from Community Service
+  ngOnInit(): void {
+    this.recipes = this.communityService.getRecipes();
+  }
 
   onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -82,7 +78,8 @@ export class CommunityFeed {
 
     const recipeData = this.recipeForm.getRawValue();
 
-    this.recipes.unshift({
+    // Send new recipe to Community Service
+    this.communityService.addRecipe({
       name: recipeData.name.trim(),
       author: 'You',
       description: recipeData.instructions.trim(),
@@ -99,34 +96,24 @@ export class CommunityFeed {
     });
 
     this.recipeForm.reset();
-
     this.newRecipeImage = '';
     imageInput.value = '';
-
     this.showForm = false;
   }
 
+  // Send like action to Community Service
   toggleLike(recipe: Recipe): void {
-    if (recipe.isLiked) {
-      recipe.likes--;
-      recipe.isLiked = false;
-    } else {
-      recipe.likes++;
-      recipe.isLiked = true;
-    }
+    this.communityService.toggleLike(recipe);
   }
 
+  // Send comment action to Community Service
   addComment(recipe: Recipe): void {
-    if (!recipe.newComment.trim()) {
+
+    const commentAdded = this.communityService.addComment(recipe);
+
+    if (!commentAdded) {
       alert('Please write a comment first.');
-      return;
     }
-
-    recipe.commentList.push(recipe.newComment.trim());
-
-    recipe.comments = recipe.commentList.length;
-
-    recipe.newComment = '';
   }
 
 }
