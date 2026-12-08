@@ -1,5 +1,6 @@
 
 import { Component } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 interface Recipe {
   name: string;
@@ -27,16 +28,25 @@ export class CommunityFeed {
 
   showForm = false;
 
-  recipes: Recipe[] = [
-   
-  ];
+  recipes: Recipe[] = [];
 
-  newRecipe = {
-    name: '',
-    ingredients: '',
-    instructions: '',
-    image: ''
-  };
+  // Reactive Form
+  recipeForm = new FormGroup({
+    name: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/\S/)]
+    }),
+    ingredients: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/\S/)]
+    }),
+    instructions: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/\S/)]
+    })
+  });
+
+  newRecipeImage = '';
 
   onImageSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -49,35 +59,36 @@ export class CommunityFeed {
     if (!file.type.startsWith('image/')) {
       alert('Please select an image file.');
       input.value = '';
+      this.newRecipeImage = '';
       return;
     }
 
     const reader = new FileReader();
 
     reader.onload = () => {
-      this.newRecipe.image = String(reader.result);
+      this.newRecipeImage = String(reader.result);
     };
 
     reader.readAsDataURL(file);
   }
 
-  shareRecipe(): void {
-    if (
-      !this.newRecipe.name.trim() ||
-      !this.newRecipe.ingredients.trim() ||
-      !this.newRecipe.instructions.trim()
-    ) {
+  shareRecipe(imageInput: HTMLInputElement): void {
+
+    if (this.recipeForm.invalid) {
+      this.recipeForm.markAllAsTouched();
       alert('Please complete all required fields.');
       return;
     }
 
+    const recipeData = this.recipeForm.getRawValue();
+
     this.recipes.unshift({
-      name: this.newRecipe.name.trim(),
+      name: recipeData.name.trim(),
       author: 'You',
-      description: this.newRecipe.instructions.trim(),
-      ingredients: this.newRecipe.ingredients.trim(),
-      instructions: this.newRecipe.instructions.trim(),
-      image: this.newRecipe.image,
+      description: recipeData.instructions.trim(),
+      ingredients: recipeData.ingredients.trim(),
+      instructions: recipeData.instructions.trim(),
+      image: this.newRecipeImage,
       emoji: '🍽️',
       likes: 0,
       comments: 0,
@@ -87,12 +98,10 @@ export class CommunityFeed {
       newComment: ''
     });
 
-    this.newRecipe = {
-      name: '',
-      ingredients: '',
-      instructions: '',
-      image: ''
-    };
+    this.recipeForm.reset();
+
+    this.newRecipeImage = '';
+    imageInput.value = '';
 
     this.showForm = false;
   }
