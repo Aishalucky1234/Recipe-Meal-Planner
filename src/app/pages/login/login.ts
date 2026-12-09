@@ -55,7 +55,9 @@ export class Login {
 
         this.isLoading = false;
 
+        // Save the logged-in user's ID and Firebase authentication token
         localStorage.setItem('userUID', response.localId);
+        localStorage.setItem('idToken', response.idToken);
 
         this.authService.getUserProfile(response.localId).subscribe({
           next: (profile) => {

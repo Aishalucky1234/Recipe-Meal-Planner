@@ -1,0 +1,72 @@
+
+<!-- Loading message -->
+<div *ngIf="loading">
+  <p>Loading recipe details...</p>
+</div>
+
+<!-- Recipe details -->
+<div class="details-container" *ngIf="recipe && !loading">
+
+  <button class="back-btn" (click)="goBack()">
+    ← Back to My Recipes
+  </button>
+
+  <div class="recipe-header">
+    <img
+      [src]="recipe.imageUrl || 'assets/default-recipe.jpg'"
+      [alt]="recipe.title"
+      class="recipe-image"
+    >
+
+    <div class="recipe-heading">
+      <span class="cuisine">{{ recipe.cuisine }}</span>
+
+      <h1>{{ recipe.title }}</h1>
+
+      <p>{{ recipe.description }}</p>
+
+      <div class="recipe-meta">
+        <span>⏱ {{ recipe.cookingTime }} minutes</span>
+        <span>🍽 {{ recipe.servings }} servings</span>
+      </div>
+
+      <div class="recipe-actions">
+        <button class="edit-btn" (click)="editRecipe()">
+          Edit Recipe
+        </button>
+
+        <button class="delete-btn" (click)="deleteRecipe()">
+          Delete Recipe
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="recipe-content">
+
+    <section class="ingredients-section">
+      <h2>Ingredients</h2>
+
+      <ul>
+        <li *ngFor="let ingredient of recipe.ingredients">
+          <span>{{ ingredient.name }}</span>
+          <strong>{{ ingredient.quantity }}</strong>
+        </li>
+      </ul>
+    </section>
+
+    <section class="instructions-section">
+      <h2>Cooking Instructions</h2>
+
+      <div
+        class="instruction-step"
+        *ngFor="let instruction of recipe.instructions; let i = index"
+      >
+        <span class="step-number">{{ i + 1 }}</span>
+        <p>{{ instruction }}</p>
+      </div>
+    </section>
+
+  </div>
+
+</div>
