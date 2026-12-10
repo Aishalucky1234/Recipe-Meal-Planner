@@ -1,0 +1,67 @@
+
+<div class="recipe-container">
+
+  
+
+  <div class="page-header">
+    <div>
+      <h1>My Recipes</h1>
+      <p>Manage all the delicious recipes you've shared.</p>
+    </div>
+
+    <button class="add-btn" (click)="addRecipe()">
+      + Add New Recipe
+    </button>
+  </div>
+
+  <!-- Display recipes -->
+  <div class="recipe-grid" *ngIf="recipes.length > 0">
+
+    <div class="recipe-card" *ngFor="let recipe of recipes">
+
+      <img
+        [src]="recipe.imageUrl || 'assets/default-recipe.jpg'"
+        [alt]="recipe.title"
+        class="recipe-image"
+      >
+
+      <div class="recipe-info">
+        <h2>{{ recipe.title }}</h2>
+
+        <p>{{ recipe.description }}</p>
+
+        <div class="recipe-meta">
+          <span>{{ recipe.cuisine }}</span>
+          <span>{{ recipe.cookingTime }} minutes</span>
+        </div>
+
+        <div class="recipe-actions">
+          <button (click)="viewRecipe(recipe.id)">View</button>
+
+          <button (click)="editRecipe(recipe.id)">Edit</button>
+
+          <button
+            class="delete-btn"
+            (click)="deleteRecipe(recipe.id)"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="recipes.length === 0">
+    <h2>No recipes yet!</h2>
+
+    <p>Start sharing your favourite meals with the community.</p>
+
+    <button class="add-btn" (click)="addRecipe()">
+      Create Your First Recipe
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,234 @@
+
+.profile-page {
+  min-height: 100vh;
+  padding: 55px 20px;
+  background: #f7f6ef;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 950px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(41, 69, 44, 0.10);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.profile-card h1 {
+  color: #29452c;
+  font-size: 32px;
+  margin: 0 0 12px;
+}
+
+.profile-subtitle {
+  color: #777;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+/* Profile Picture */
+
+.profile-picture-container {
+  position: relative;
+  width: 155px;
+  height: 155px;
+  margin: 25px auto;
+}
+
+.profile-picture {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 5px solid #e2eadf;
+  overflow: hidden;
+  background: #eef1e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.profile-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.default-avatar {
+  font-size: 65px;
+}
+
+/* Plus Button */
+
+.upload-picture-button {
+  position: absolute;
+  right: 2px;
+  bottom: 5px;
+  width: 38px;
+  height: 38px;
+  background: #547c59;
+  color: white;
+  border: 3px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  box-sizing: border-box;
+}
+
+.upload-picture-button:hover {
+  background: #3f6345;
+  transform: scale(1.08);
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+/* Username and Email */
+
+.profile-card h2 {
+  color: #29452c;
+  font-size: 25px;
+  margin: 15px 0 8px;
+}
+
+.email {
+  color: #777;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* Success and Error Messages */
+
+.success-message,
+.error-message {
+  margin-top: 18px;
+  padding: 13px;
+  border-radius: 9px;
+  text-align: center;
+}
+
+.success-message {
+  color: #28623b;
+  background: #e8f4e9;
+}
+
+.error-message {
+  color: #a52d2d;
+  background: #fceaea;
+}
+
+/* My Recipes, Followers and Following */
+
+.profile-section {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: top;
+  width: calc(33.333% - 18px);
+  min-width: 0;
+  margin: 25px 7px 0;
+  padding: 20px 15px;
+  background: #f7f8f3;
+  border-radius: 15px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.profile-section h3 {
+  color: #29452c;
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.section-description {
+  color: #777;
+  font-size: 13px;
+  min-height: 40px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.empty-state {
+  min-height: 125px;
+  padding: 20px 10px;
+  background: #ffffff;
+  border: 1px solid #e6eadf;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.empty-state span {
+  font-size: 27px;
+}
+
+.empty-state p {
+  color: #777;
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 700px) {
+  .profile-page {
+    padding: 25px 12px;
+  }
+
+  .profile-card {
+    padding: 25px 18px;
+  }
+
+  .profile-section {
+    width: 100%;
+    margin: 15px 0 0;
+  }
+}
+
+
+/* Followers and Following User Items */
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e6eadf;
+}
+
+.user-item img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-item span {
+  font-size: 28px;
+}
+
+.user-item p {
+  color: #394b39;
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+

@@ -1,0 +1,146 @@
+
+<div class="form-container">
+
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Edit Recipe' : 'Create New Recipe' }}</h1>
+    <p>Share your favourite meal with the Fresh Bite community.</p>
+  </div>
+
+  <form [formGroup]="recipeForm" (ngSubmit)="saveRecipe()">
+
+    <!-- Basic Information -->
+    <section class="form-section">
+      <h2>Basic Information</h2>
+
+      <label>Recipe Title *</label>
+      <input type="text" formControlName="title"
+             placeholder="e.g. Nigerian Jollof Rice">
+
+      <small class="error" *ngIf="recipeForm.get('title')?.touched && recipeForm.get('title')?.invalid">
+        Recipe title is required.
+      </small>
+
+      <label>Description *</label>
+      <textarea formControlName="description"
+                placeholder="Describe your delicious recipe..."></textarea>
+
+      <small class="error" *ngIf="recipeForm.get('description')?.touched && recipeForm.get('description')?.invalid">
+        Description is required.
+      </small>
+
+      <label>Cuisine *</label>
+      <input type="text" formControlName="cuisine"
+             placeholder="e.g. Nigerian, Italian, Egyptian">
+
+      <small class="error" *ngIf="recipeForm.get('cuisine')?.touched && recipeForm.get('cuisine')?.invalid">
+        Cuisine is required.
+      </small>
+    </section>
+
+    <!-- Recipe Image -->
+    <section class="form-section">
+      <h2>Recipe Photo</h2>
+
+      <input type="file" accept="image/*"
+             (change)="onImageSelected($event)">
+
+      <div class="image-preview" *ngIf="selectedImage">
+        <img [src]="selectedImage" alt="Recipe preview">
+      </div>
+    </section>
+
+    <!-- Ingredients -->
+    <section class="form-section">
+      <h2>Ingredients</h2>
+
+      <div formArrayName="ingredients">
+
+        <div class="dynamic-row"
+             *ngFor="let ingredient of ingredients.controls; let i = index"
+             [formGroupName]="i">
+
+          <input type="text" formControlName="name"
+                 placeholder="Ingredient name">
+
+          <input type="text" formControlName="quantity"
+                 placeholder="Quantity">
+
+          <button type="button" class="remove-btn"
+                  (click)="removeIngredient(i)">
+            Remove
+          </button>
+
+        </div>
+
+      </div>
+
+      <button type="button" class="secondary-btn"
+              (click)="addIngredient()">
+        + Add Ingredient
+      </button>
+    </section>
+
+    <!-- Cooking Instructions -->
+    <section class="form-section">
+      <h2>Cooking Instructions</h2>
+
+      <div formArrayName="instructions">
+
+        <div class="dynamic-row"
+             *ngFor="let instruction of instructions.controls; let i = index">
+
+          <span class="step-number">{{ i + 1 }}.</span>
+
+          <textarea [formControlName]="i"
+                    placeholder="Describe this cooking step..."></textarea>
+
+          <button type="button" class="remove-btn"
+                  (click)="removeInstruction(i)">
+            Remove
+          </button>
+
+        </div>
+
+      </div>
+
+      <button type="button" class="secondary-btn"
+              (click)="addInstruction()">
+        + Add Step
+      </button>
+    </section>
+
+    <!-- Cooking Details -->
+    <section class="form-section">
+      <h2>Cooking Details</h2>
+
+      <div class="details-grid">
+
+        <div>
+          <label>Cooking Time (minutes) *</label>
+          <input type="number" formControlName="cookingTime"
+                 min="1" placeholder="e.g. 45">
+        </div>
+
+        <div>
+          <label>Servings *</label>
+          <input type="number" formControlName="servings"
+                 min="1" placeholder="e.g. 4">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="button" class="cancel-btn" (click)="cancel()">
+        Cancel
+      </button>
+
+      <button type="submit" class="submit-btn">
+        {{ isEditMode ? 'Update Recipe' : 'Save Recipe' }}
+      </button>
+    </div>
+
+  </form>
+
+</div>
