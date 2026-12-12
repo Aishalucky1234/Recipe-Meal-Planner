@@ -12,13 +12,14 @@ import { RecipeList } from './pages/recipe-list/recipe-list';
 import { RecipeForm } from './pages/recipe-form/recipe-form';
 import { RecipeDetails } from './pages/recipe-details/recipe-details';
 
+import { FollowingFeed } from './pages/following-feed/following-feed';
 const routes: Routes = [
   { path: 'home', component: Home },
   { path: 'register', component: Register },
   { path: 'login', component: Login },
   { path: 'profile', component: Profile },
   { path: 'users', component: Users },
-
+{ path: 'following-feed', component: FollowingFeed },
   // Recipe management routes
   { path: 'my-recipes', component: RecipeList },
   { path: 'recipes/new', component: RecipeForm },

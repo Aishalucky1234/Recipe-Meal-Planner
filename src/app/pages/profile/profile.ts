@@ -2,7 +2,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../shared/services/auth.service';
-import { firebaseConfig } from '../../shared/services/firebase-config';
+import { RecipeService } from '../../shared/services/recipe.service';
+import { Recipe } from '../../shared/models/recipe.model';
 
 @Component({
   selector: 'app-profile',
@@ -26,9 +27,12 @@ export class Profile implements OnInit {
   followers: any[] = [];
   following: any[] = [];
 
+  recipes: Recipe[] = [];
+
   constructor(
     private http: HttpClient,
     private authService: AuthService,
+    private recipeService: RecipeService,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -39,6 +43,7 @@ export class Profile implements OnInit {
       this.loadProfile();
       this.loadFollowers();
       this.loadFollowing();
+      this.loadMyRecipes();
     } else {
       this.errorMessage = 'Please log in to view your profile.';
     }
@@ -59,6 +64,21 @@ export class Profile implements OnInit {
       },
       error: () => {
         this.errorMessage = 'Could not load your profile.';
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  // Load current user's recipes
+  loadMyRecipes() {
+    this.recipeService.getUserRecipes(this.uid).subscribe({
+      next: (data) => {
+        this.recipes = data;
+        console.log('My profile recipes:', this.recipes);
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        console.log('Recipes loading error:', error);
         this.cdr.markForCheck();
       }
     });

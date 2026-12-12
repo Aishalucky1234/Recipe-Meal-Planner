@@ -30,7 +30,8 @@
         <span>🍽 {{ recipe.servings }} servings</span>
       </div>
 
-      <div class="recipe-actions">
+      <!-- Only the recipe owner can edit or delete -->
+      <div class="recipe-actions" *ngIf="isOwner">
         <button class="edit-btn" (click)="editRecipe()">
           Edit Recipe
         </button>

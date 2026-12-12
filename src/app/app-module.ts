@@ -1,4 +1,3 @@
-
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
@@ -18,6 +17,7 @@ import { RecipeDetails } from './pages/recipe-details/recipe-details';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
+import { FollowingFeed } from './pages/following-feed/following-feed';
 
 @NgModule({
   declarations: [
@@ -30,21 +30,13 @@ import { RouterModule } from '@angular/router';
     Users,
     RecipeList,
     RecipeForm,
-    RecipeDetails
+    RecipeDetails,
+    FollowingFeed,
   ],
 
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    RouterModule,
-    FormsModule,
-    ReactiveFormsModule
-  ],
+  imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule, ReactiveFormsModule],
 
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideHttpClient()
-  ],
+  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
 
   bootstrap: [App],
 })

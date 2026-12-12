@@ -105,4 +105,24 @@ export class AuthService {
     return this.http.get(url);
   }
 
+
+
+
+  // Check if the user is logged in
+isLoggedIn(): boolean {
+  return !!localStorage.getItem('userUID') &&
+         !!localStorage.getItem('idToken');
+}
+
+// Log out the current user
+logout(): void {
+  localStorage.removeItem('userUID');
+  localStorage.removeItem('idToken');
+}
+
+// Get the current user's ID
+getCurrentUserId(): string | null {
+  return localStorage.getItem('userUID');
+}
+
 }

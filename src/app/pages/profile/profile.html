@@ -54,15 +54,26 @@
 
     <!-- My Recipes -->
     <div class="profile-section">
-      <h3>My Recipes</h3>
+      <h3>My Recipes ({{ recipes.length }})</h3>
 
       <p class="section-description">
         Recipes you have shared with the FreshBite community.
       </p>
 
-      <div class="empty-state">
+      <div *ngIf="recipes.length === 0" class="empty-state">
         <span>🍽️</span>
         <p>You haven't posted any recipes yet.</p>
+      </div>
+
+      <div *ngFor="let recipe of recipes" class="recipe-item">
+        <p>{{ recipe.title }}</p>
+
+        <button
+          class="view-recipe-button"
+          [routerLink]="['/recipes', recipe.id]"
+        >
+          View
+        </button>
       </div>
     </div>
 

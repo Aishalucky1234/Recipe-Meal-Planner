@@ -14,6 +14,7 @@ export class RecipeDetails implements OnInit {
 
   recipe: Recipe | undefined;
   loading = true;
+  isOwner = false;
 
   constructor(
     private recipeService: RecipeService,
@@ -37,6 +38,13 @@ export class RecipeDetails implements OnInit {
         console.log('Recipe details received:', data);
 
         this.recipe = data || undefined;
+
+        const currentUserId = localStorage.getItem('userUID');
+
+        if (this.recipe && currentUserId) {
+          this.isOwner = this.recipe.userId === currentUserId;
+        }
+
         this.loading = false;
 
         this.cdr.detectChanges();
@@ -59,13 +67,13 @@ export class RecipeDetails implements OnInit {
   }
 
   editRecipe(): void {
-    if (this.recipe) {
+    if (this.recipe && this.isOwner) {
       this.router.navigate(['/recipes/edit', this.recipe.id]);
     }
   }
 
   deleteRecipe(): void {
-    if (!this.recipe) return;
+    if (!this.recipe || !this.isOwner) return;
 
     const confirmed = confirm(
       'Are you sure you want to delete this recipe?'

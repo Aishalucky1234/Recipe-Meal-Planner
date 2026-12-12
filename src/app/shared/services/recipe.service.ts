@@ -93,4 +93,43 @@ export class RecipeService {
 
     return this.http.delete(url);
   }
+  
+
+
+ 
+ 
+  // Get the IDs of users that the current user follows
+  getFollowingUserIds(currentUserId: string): Observable<string[]> {
+    const followingUrl =
+      firebaseConfig.databaseURL +
+      '/following/' + currentUserId + '.json' +
+      this.getAuthUrl();
+
+    return this.http.get<{ [key: string]: boolean } | null>(
+      followingUrl
+    ).pipe(
+      map(following => {
+        if (!following) {
+          return [];
+        }
+
+        return Object.keys(following);
+      })
+    );
+  }
+
+  
+  // Get recipes posted by users that I follow
+  getFollowingRecipes(followedUserIds: string[]): Observable<Recipe[]> {
+    return this.getRecipes().pipe(
+      map(recipes => {
+        return recipes.filter(recipe =>
+          followedUserIds.includes(recipe.userId)
+        );
+      })
+    );
+  }
+
+
+ 
 }
