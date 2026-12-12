@@ -11,6 +11,7 @@ import { Users } from './pages/users/users';
 import { RecipeList } from './pages/recipe-list/recipe-list';
 import { RecipeForm } from './pages/recipe-form/recipe-form';
 import { RecipeDetails } from './pages/recipe-details/recipe-details';
+import { RecipeDiscovery } from './pages/recipe-discovery/recipe-discovery';
 
 const routes: Routes = [
   { path: 'home', component: Home },
@@ -19,11 +20,14 @@ const routes: Routes = [
   { path: 'profile', component: Profile },
   { path: 'users', component: Users },
 
-  // Recipe management routes
+  // Recipe management
   { path: 'my-recipes', component: RecipeList },
   { path: 'recipes/new', component: RecipeForm },
   { path: 'recipes/edit/:id', component: RecipeForm },
   { path: 'recipes/:id', component: RecipeDetails },
+
+  // Recipe discovery
+  { path: 'discover-recipes', component: RecipeDiscovery },
 
   { path: '', redirectTo: 'home', pathMatch: 'full' }
 ];

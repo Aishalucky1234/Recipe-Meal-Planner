@@ -19,6 +19,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 
+import { RecipeDiscovery } from './pages/recipe-discovery/recipe-discovery';
+
 @NgModule({
   declarations: [
     App,
@@ -30,7 +32,8 @@ import { RouterModule } from '@angular/router';
     Users,
     RecipeList,
     RecipeForm,
-    RecipeDetails
+    RecipeDetails,
+    RecipeDiscovery
   ],
 
   imports: [
