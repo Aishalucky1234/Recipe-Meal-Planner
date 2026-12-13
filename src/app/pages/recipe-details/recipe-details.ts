@@ -20,43 +20,52 @@ export class RecipeDetails implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private cdr: ChangeDetectorRef
+    
   ) {}
-
+    isWebsiteRecipe = false;
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+  const id = this.route.snapshot.paramMap.get('id');
+  console.log('Recipe ID from URL:', id);
 
-    console.log('Recipe ID from URL:', id);
-
-    if (!id) {
-      this.router.navigate(['/my-recipes']);
-      return;
-    }
-
-    this.recipeService.getRecipeById(id).subscribe({
-      next: (data) => {
-        console.log('Recipe details received:', data);
-
-        this.recipe = data || undefined;
-        this.loading = false;
-
-        this.cdr.detectChanges();
-
-        if (!this.recipe) {
-          alert('Recipe not found.');
-          this.router.navigate(['/my-recipes']);
-        }
-      },
-      error: (error) => {
-        console.error('Error loading recipe:', error);
-
-        this.loading = false;
-        this.cdr.detectChanges();
-
-        alert('Could not load this recipe.');
-        this.router.navigate(['/my-recipes']);
-      }
-    });
+  if (!id) {
+    this.router.navigate(['/my-recipes']);
+    return;
   }
+  this.isWebsiteRecipe = id.startsWith('website-');
+
+   const recipeRequest = this.isWebsiteRecipe
+  ? this.recipeService.getWebsiteRecipeById(id)
+  : this.recipeService.getRecipeById(id);
+
+  recipeRequest.subscribe({
+    next: (data) => {
+      console.log('Recipe details received:', data);
+
+      this.recipe = data || undefined;
+      this.loading = false;
+
+      this.cdr.detectChanges();
+
+      if (!this.recipe) {
+        alert('Recipe not found.');
+        this.router.navigate(
+        this.isWebsiteRecipe ? ['/discover-recipes'] : ['/my-recipes']
+        );
+      }
+    },
+    error: (error) => {
+      console.error('Error loading recipe:', error);
+
+      this.loading = false;
+      this.cdr.detectChanges();
+
+      alert('Could not load this recipe.');
+      this.router.navigate(
+      this.isWebsiteRecipe ? ['/discover-recipes'] : ['/my-recipes']
+      );
+    }
+  });
+}
 
   editRecipe(): void {
     if (this.recipe) {

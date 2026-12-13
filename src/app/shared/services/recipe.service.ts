@@ -93,4 +93,52 @@ export class RecipeService {
 
     return this.http.delete(url);
   }
+    // Get website-provided recipes
+  getWebsiteRecipes(): Observable<Recipe[]> {
+    const url =
+      firebaseConfig.databaseURL + '/websiteRecipes.json' + this.getAuthUrl();
+
+    return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
+      map(data => {
+        console.log('Website recipes received from Firebase:', data);
+        if (!data) {
+          return [];
+        }
+
+        return Object.values(data);
+      })
+    );
+  }
+  // Add a website-provided recipe
+addWebsiteRecipe(recipe: Recipe): Observable<any> {
+  const url =
+    firebaseConfig.databaseURL +
+    '/websiteRecipes/' +
+    recipe.id +
+    '.json' +
+    this.getAuthUrl();
+
+  return this.http.put(url, recipe);
+}
+// Get one website recipe by ID
+getWebsiteRecipeById(id: string): Observable<Recipe | null> {
+  const url =
+    firebaseConfig.databaseURL +
+    '/websiteRecipes/' +
+    id +
+    '.json' +
+    this.getAuthUrl();
+
+  return this.http.get<Recipe | null>(url);
+}
+updateWebsiteRecipeCategory(id: string, category: string): Observable<any> {
+  const url =
+    firebaseConfig.databaseURL +
+    '/websiteRecipes/' +
+    id +
+    '.json' +
+    this.getAuthUrl();
+
+  return this.http.patch(url, { category });
+}
 }

@@ -8,7 +8,7 @@
 <div class="details-container" *ngIf="recipe && !loading">
 
   <button class="back-btn" (click)="goBack()">
-    ← Back to My Recipes
+    ← {{ isWebsiteRecipe ? 'Back to Discover Recipes' : 'Back to My Recipes' }}
   </button>
 
   <div class="recipe-header">
@@ -31,11 +31,11 @@
       </div>
 
       <div class="recipe-actions">
-        <button class="edit-btn" (click)="editRecipe()">
+        <button *ngIf="!isWebsiteRecipe" class="edit-btn" (click)="editRecipe()">
           Edit Recipe
         </button>
 
-        <button class="delete-btn" (click)="deleteRecipe()">
+       <button *ngIf="!isWebsiteRecipe" class="delete-btn" (click)="deleteRecipe()">
           Delete Recipe
         </button>
       </div>

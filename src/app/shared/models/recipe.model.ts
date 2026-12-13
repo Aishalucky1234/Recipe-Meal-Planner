@@ -11,10 +11,12 @@ export interface Recipe {
   description: string;
   imageUrl: string;
   cuisine: string;
+  category?: string;
   ingredients: Ingredient[];
   instructions: string[];
   cookingTime: number;
   servings: number;
   createdAt: string;
   updatedAt: string;
+  
 }

@@ -17,7 +17,18 @@
 
   <!-- Filters -->
   <div class="filters">
+    <select
+  [(ngModel)]="selectedCategory"
+  (change)="filterRecipes()">
 
+  <option value="">All Categories</option>
+  <option value="Main Dish">Main Dish</option>
+  <option value="Salad">Salad</option>
+  <option value="Sandwich">Sandwich</option>
+  <option value="Dessert">Dessert</option>
+  <option value="Fruit & Healthy Snack">Fruit & Healthy Snack</option>
+  <option value="Drink">Drink</option>
+</select>
     <select
       [(ngModel)]="selectedCuisine"
       (change)="filterRecipes()">
@@ -42,7 +53,7 @@
   </div>
 
 <p class="recipe-count">
-  Showing {{ filteredRecipes.length }} recipes
+  Showing {{ recipes.length }} recipes
 </p>
 
   <!-- Recipe Feed -->
@@ -62,6 +73,7 @@
 
         <div class="recipe-meta">
           <span>{{ recipe.cuisine }}</span>
+           <span>{{ recipe.category }}</span>
           <span>{{ recipe.cookingTime }} min</span>
           <span>{{ recipe.servings }} servings</span>
         </div>
