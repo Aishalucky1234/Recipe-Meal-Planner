@@ -54,7 +54,36 @@
         </li>
       </ul>
     </section>
+      <!-- Nutrition Information -->
+  <section class="nutrition-section" *ngIf="recipe.nutrition">
+    <h2>Nutrition Information</h2>
 
+    <div class="nutrition-grid">
+      <div class="nutrition-item">
+        <h3>{{ recipe.nutrition.calories }}</h3>
+        <p>Calories (kcal)</p>
+      </div>
+
+      <div class="nutrition-item">
+        <h3>{{ recipe.nutrition.protein }}g</h3>
+        <p>Protein</p>
+      </div>
+
+      <div class="nutrition-item">
+        <h3>{{ recipe.nutrition.carbohydrates }}g</h3>
+        <p>Carbohydrates</p>
+      </div>
+
+      <div class="nutrition-item">
+        <h3>{{ recipe.nutrition.fat }}g</h3>
+        <p>Fat</p>
+      </div>
+    </div>
+
+    <p class="nutrition-note">
+      Nutritional values are approximate per serving.
+    </p>
+  </section>
     <section class="instructions-section">
       <h2>Cooking Instructions</h2>
 

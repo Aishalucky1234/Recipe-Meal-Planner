@@ -86,7 +86,8 @@
 }
 
 .ingredients-section,
-.instructions-section {
+.instructions-section ,
+.nutrition-section {
   background: white;
   padding: 25px;
   border-radius: 12px;
@@ -139,7 +140,44 @@
   color: #555;
   line-height: 1.6;
 }
+/* Nutrition Information */
+.nutrition-section {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
 
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.nutrition-item {
+  background: #edf4ef;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.nutrition-item h3 {
+  color: #286b3e;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.nutrition-item p {
+  color: #666;
+  margin: 0;
+  font-size: 14px;
+}
+
+.nutrition-note {
+  color: #888;
+  font-size: 12px;
+  margin-top: 18px;
+}
 @media (max-width: 750px) {
   .recipe-header,
   .recipe-content {

@@ -1,7 +1,7 @@
 
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
-import { Recipe } from '../../shared/models/recipe.model';
+import { Recipe, Nutrition } from '../../shared/models/recipe.model';
 import { RecipeService } from '../../shared/services/recipe.service';
 
 @Component({
@@ -85,31 +85,11 @@ console.log('Number of recipes:', this.recipes.length);
   viewRecipe(id: string): void {
     this.router.navigate(['/recipes', id]);
   }
-  updateAllWebsiteRecipeCategories(): void {
-  const categories = [
-    { id: 'website-001', category: 'Main Dish' },
-    { id: 'website-002', category: 'Main Dish' },
-    { id: 'website-003', category: 'Main Dish' },
-    { id: 'website-004', category: 'Main Dish' },
-    { id: 'website-005', category: 'Salad' },
-    { id: 'website-006', category: 'Main Dish' },
-    { id: 'website-007', category: 'Main Dish' },
-    { id: 'website-008', category: 'Main Dish' },
-    { id: 'website-009', category: 'Sandwich' },
-    { id: 'website-010', category: 'Dessert' }
-  ];
-
-  categories.forEach(recipe => {
-    this.recipeService.updateWebsiteRecipeCategory(
-      recipe.id,
-      recipe.category
-    ).subscribe({
-      next: () => console.log(recipe.id + ' category updated'),
-      error: error => console.error('Update failed:', error)
-    });
-  });
-}
   
+
+ 
+
+ 
 }
 
 

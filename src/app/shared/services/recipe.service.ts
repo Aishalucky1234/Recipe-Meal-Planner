@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { Recipe } from '../models/recipe.model';
+import { Recipe, Nutrition } from '../../shared/models/recipe.model';
 import { firebaseConfig } from './firebase-config';
 
 @Injectable({
@@ -140,5 +140,19 @@ updateWebsiteRecipeCategory(id: string, category: string): Observable<any> {
     this.getAuthUrl();
 
   return this.http.patch(url, { category });
+}
+updateWebsiteRecipeNutrition(
+  id: string,
+  nutrition: Nutrition
+): Observable<any> {
+
+  const url =
+    firebaseConfig.databaseURL +
+    '/websiteRecipes/' +
+    id +
+    '.json' +
+    this.getAuthUrl();
+
+  return this.http.patch(url, { nutrition });
 }
 }
