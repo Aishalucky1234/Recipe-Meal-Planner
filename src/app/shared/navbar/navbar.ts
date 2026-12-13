@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './navbar.less',
   templateUrl: './navbar.html',
 })
-export class Navbar {}
+export class Navbar {
+  menuOpen = false;
+}
