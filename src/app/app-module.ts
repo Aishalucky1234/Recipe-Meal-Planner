@@ -1,3 +1,4 @@
+
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
@@ -13,11 +14,12 @@ import { Users } from './pages/users/users';
 import { RecipeList } from './pages/recipe-list/recipe-list';
 import { RecipeForm } from './pages/recipe-form/recipe-form';
 import { RecipeDetails } from './pages/recipe-details/recipe-details';
+import { RecipeDiscovery } from './pages/recipe-discovery/recipe-discovery';
+import { FollowingFeed } from './pages/following-feed/following-feed';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
-import { FollowingFeed } from './pages/following-feed/following-feed';
 
 @NgModule({
   declarations: [
@@ -32,11 +34,21 @@ import { FollowingFeed } from './pages/following-feed/following-feed';
     RecipeForm,
     RecipeDetails,
     FollowingFeed,
+    RecipeDiscovery
   ],
 
-  imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule, ReactiveFormsModule],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    RouterModule,
+    FormsModule,
+    ReactiveFormsModule
+  ],
 
-  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient()
+  ],
 
   bootstrap: [App],
 })

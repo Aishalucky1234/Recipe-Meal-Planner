@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { Recipe } from '../models/recipe.model';
+import { Recipe, Nutrition } from '../../shared/models/recipe.model';
 import { firebaseConfig } from './firebase-config';
 
 @Injectable({
@@ -25,23 +25,17 @@ export class RecipeService {
     return '?auth=' + encodeURIComponent(token);
   }
 
-  // Get all recipes
+  // Get all user-posted recipes
   getRecipes(): Observable<Recipe[]> {
     const url = this.databaseUrl + '.json' + this.getAuthUrl();
 
     return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
       map(data => {
-        console.log('Angular Firebase data:', data);
-
         if (!data) {
           return [];
         }
 
-        const recipes = Object.values(data);
-
-        console.log('Processed recipes:', recipes);
-
-        return recipes;
+        return Object.values(data);
       })
     );
   }
@@ -49,20 +43,13 @@ export class RecipeService {
   // Get recipes belonging to a specific user
   getUserRecipes(userId: string): Observable<Recipe[]> {
     return this.getRecipes().pipe(
-      map(recipes => {
-        const userRecipes = recipes.filter(
-          recipe => recipe.userId === userId
-        );
-
-        console.log('Current user ID:', userId);
-        console.log('Recipes belonging to current user:', userRecipes);
-
-        return userRecipes;
-      })
+      map(recipes =>
+        recipes.filter(recipe => recipe.userId === userId)
+      )
     );
   }
 
-  // Get one recipe by ID
+  // Get one user-posted recipe by ID
   getRecipeById(id: string): Observable<Recipe | null> {
     const url =
       this.databaseUrl + '/' + id + '.json' + this.getAuthUrl();
@@ -70,7 +57,7 @@ export class RecipeService {
     return this.http.get<Recipe | null>(url);
   }
 
-  // Add a new recipe
+  // Add a new user recipe
   addRecipe(recipe: Recipe): Observable<any> {
     const url =
       this.databaseUrl + '/' + recipe.id + '.json' + this.getAuthUrl();
@@ -78,7 +65,7 @@ export class RecipeService {
     return this.http.put(url, recipe);
   }
 
-  // Update an existing recipe
+  // Update an existing user recipe
   updateRecipe(recipe: Recipe): Observable<any> {
     const url =
       this.databaseUrl + '/' + recipe.id + '.json' + this.getAuthUrl();
@@ -86,19 +73,15 @@ export class RecipeService {
     return this.http.put(url, recipe);
   }
 
-  // Delete a recipe
+  // Delete a user recipe
   deleteRecipe(id: string): Observable<any> {
     const url =
       this.databaseUrl + '/' + id + '.json' + this.getAuthUrl();
 
     return this.http.delete(url);
   }
-  
 
-
- 
- 
-  // Get the IDs of users that the current user follows
+  // Get IDs of users that the current user follows
   getFollowingUserIds(currentUserId: string): Observable<string[]> {
     const followingUrl =
       firebaseConfig.databaseURL +
@@ -118,18 +101,84 @@ export class RecipeService {
     );
   }
 
-  
   // Get recipes posted by users that I follow
   getFollowingRecipes(followedUserIds: string[]): Observable<Recipe[]> {
     return this.getRecipes().pipe(
-      map(recipes => {
-        return recipes.filter(recipe =>
+      map(recipes =>
+        recipes.filter(recipe =>
           followedUserIds.includes(recipe.userId)
-        );
+        )
+      )
+    );
+  }
+
+  // Get website-provided recipes
+  getWebsiteRecipes(): Observable<Recipe[]> {
+    const url =
+      firebaseConfig.databaseURL + '/websiteRecipes.json' + this.getAuthUrl();
+
+    return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
+      map(data => {
+        if (!data) {
+          return [];
+        }
+
+        return Object.values(data);
       })
     );
   }
 
+  // Add a website-provided recipe
+  addWebsiteRecipe(recipe: Recipe): Observable<any> {
+    const url =
+      firebaseConfig.databaseURL +
+      '/websiteRecipes/' +
+      recipe.id +
+      '.json' +
+      this.getAuthUrl();
 
- 
+    return this.http.put(url, recipe);
+  }
+
+  // Get one website recipe by ID
+  getWebsiteRecipeById(id: string): Observable<Recipe | null> {
+    const url =
+      firebaseConfig.databaseURL +
+      '/websiteRecipes/' +
+      id +
+      '.json' +
+      this.getAuthUrl();
+
+    return this.http.get<Recipe | null>(url);
+  }
+
+  // Update website recipe category
+  updateWebsiteRecipeCategory(
+    id: string,
+    category: string
+  ): Observable<any> {
+    const url =
+      firebaseConfig.databaseURL +
+      '/websiteRecipes/' +
+      id +
+      '.json' +
+      this.getAuthUrl();
+
+    return this.http.patch(url, { category });
+  }
+
+  // Update website recipe nutrition
+  updateWebsiteRecipeNutrition(
+    id: string,
+    nutrition: Nutrition
+  ): Observable<any> {
+    const url =
+      firebaseConfig.databaseURL +
+      '/websiteRecipes/' +
+      id +
+      '.json' +
+      this.getAuthUrl();
+
+    return this.http.patch(url, { nutrition });
+  }
 }

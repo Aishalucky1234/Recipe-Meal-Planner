@@ -8,7 +8,7 @@
 <div class="details-container" *ngIf="recipe && !loading">
 
   <button class="back-btn" (click)="goBack()">
-    ← Back to My Recipes
+    ← {{ isWebsiteRecipe ? 'Back to Discover Recipes' : 'Back to My Recipes' }}
   </button>
 
   <div class="recipe-header">
@@ -30,8 +30,8 @@
         <span>🍽 {{ recipe.servings }} servings</span>
       </div>
 
-      <!-- Only the recipe owner can edit or delete -->
-      <div class="recipe-actions" *ngIf="isOwner">
+      <!-- Only the owner can edit or delete their recipe -->
+      <div class="recipe-actions" *ngIf="isOwner && !isWebsiteRecipe">
         <button class="edit-btn" (click)="editRecipe()">
           Edit Recipe
         </button>
@@ -45,6 +45,7 @@
 
   <div class="recipe-content">
 
+    <!-- Ingredients -->
     <section class="ingredients-section">
       <h2>Ingredients</h2>
 
@@ -56,6 +57,38 @@
       </ul>
     </section>
 
+    <!-- Nutrition Information -->
+    <section class="nutrition-section" *ngIf="recipe.nutrition">
+      <h2>Nutrition Information</h2>
+
+      <div class="nutrition-grid">
+        <div class="nutrition-item">
+          <h3>{{ recipe.nutrition.calories }}</h3>
+          <p>Calories (kcal)</p>
+        </div>
+
+        <div class="nutrition-item">
+          <h3>{{ recipe.nutrition.protein }}g</h3>
+          <p>Protein</p>
+        </div>
+
+        <div class="nutrition-item">
+          <h3>{{ recipe.nutrition.carbohydrates }}g</h3>
+          <p>Carbohydrates</p>
+        </div>
+
+        <div class="nutrition-item">
+          <h3>{{ recipe.nutrition.fat }}g</h3>
+          <p>Fat</p>
+        </div>
+      </div>
+
+      <p class="nutrition-note">
+        Nutritional values are approximate per serving.
+      </p>
+    </section>
+
+    <!-- Cooking Instructions -->
     <section class="instructions-section">
       <h2>Cooking Instructions</h2>
 
@@ -69,5 +102,4 @@
     </section>
 
   </div>
-
 </div>

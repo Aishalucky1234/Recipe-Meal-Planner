@@ -15,6 +15,7 @@ export class RecipeDetails implements OnInit {
   recipe: Recipe | undefined;
   loading = true;
   isOwner = false;
+  isWebsiteRecipe = false;
 
   constructor(
     private recipeService: RecipeService,
@@ -33,25 +34,31 @@ export class RecipeDetails implements OnInit {
       return;
     }
 
-    this.recipeService.getRecipeById(id).subscribe({
+    this.isWebsiteRecipe = id.startsWith('website-');
+
+    const recipeRequest = this.isWebsiteRecipe
+      ? this.recipeService.getWebsiteRecipeById(id)
+      : this.recipeService.getRecipeById(id);
+
+    recipeRequest.subscribe({
       next: (data) => {
         console.log('Recipe details received:', data);
 
         this.recipe = data || undefined;
 
+        // Only the owner of a user-posted recipe can edit or delete it.
         const currentUserId = localStorage.getItem('userUID');
 
-        if (this.recipe && currentUserId) {
+        if (this.recipe && currentUserId && !this.isWebsiteRecipe) {
           this.isOwner = this.recipe.userId === currentUserId;
         }
 
         this.loading = false;
-
         this.cdr.detectChanges();
 
         if (!this.recipe) {
           alert('Recipe not found.');
-          this.router.navigate(['/my-recipes']);
+          this.goBack();
         }
       },
       error: (error) => {
@@ -61,7 +68,7 @@ export class RecipeDetails implements OnInit {
         this.cdr.detectChanges();
 
         alert('Could not load this recipe.');
-        this.router.navigate(['/my-recipes']);
+        this.goBack();
       }
     });
   }
@@ -73,7 +80,9 @@ export class RecipeDetails implements OnInit {
   }
 
   deleteRecipe(): void {
-    if (!this.recipe || !this.isOwner) return;
+    if (!this.recipe || !this.isOwner) {
+      return;
+    }
 
     const confirmed = confirm(
       'Are you sure you want to delete this recipe?'
@@ -94,6 +103,10 @@ export class RecipeDetails implements OnInit {
   }
 
   goBack(): void {
-    this.router.navigate(['/my-recipes']);
+    if (this.isWebsiteRecipe) {
+      this.router.navigate(['/recipes']);
+    } else {
+      this.router.navigate(['/my-recipes']);
+    }
   }
 }

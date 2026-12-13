@@ -12,6 +12,7 @@ import { AuthService } from '../../shared/services/auth.service';
 export class Navbar implements OnInit {
 
   isLoggedIn = false;
+  menuOpen = false;
 
   constructor(
     private authService: AuthService,
@@ -25,6 +26,7 @@ export class Navbar implements OnInit {
   logout(): void {
     this.authService.logout();
     this.isLoggedIn = false;
+    this.menuOpen = false;
     this.router.navigate(['/login']);
   }
 }
