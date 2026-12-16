@@ -31,7 +31,7 @@ export interface Recipe {
 @Injectable({
   providedIn: 'root'
 })
-export class CommunityService {
+export class Community{
 
   private recipes: Recipe[] = [];
 

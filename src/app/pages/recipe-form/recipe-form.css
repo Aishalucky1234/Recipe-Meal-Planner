@@ -1,0 +1,170 @@
+
+.form-container {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 25px;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.form-header h1 {
+  color: #26352b;
+  font-size: 32px;
+}
+
+.form-header p {
+  color: #777;
+}
+
+.form-section {
+  background: #fff;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.form-section h2 {
+  color: #3d8b55;
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #333;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3d8b55;
+}
+
+.error {
+  display: block;
+  color: #d33;
+  margin-top: 5px;
+}
+
+.image-preview {
+  margin-top: 15px;
+}
+
+.image-preview img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.dynamic-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dynamic-row textarea {
+  flex: 1;
+}
+
+.step-number {
+  font-weight: bold;
+  color: #3d8b55;
+}
+
+.remove-btn {
+  background: #fff0f0;
+  color: #d33;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.secondary-btn {
+  background: #edf4ef;
+  color: #286b3e;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.cancel-btn,
+.submit-btn {
+  padding: 13px 25px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.cancel-btn {
+  background: #eee;
+  color: #333;
+}
+
+.submit-btn {
+  background: #3d8b55;
+  color: white;
+}
+
+.submit-btn:hover {
+  background: #286b3e;
+}
+
+@media (max-width: 600px) {
+  .form-container {
+    padding: 15px;
+  }
+
+  .dynamic-row {
+    flex-wrap: wrap;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}

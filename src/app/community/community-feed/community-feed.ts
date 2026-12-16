@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { CommunityService, Recipe } from '../community';
+import { Community, Recipe } from '../community';
 
 @Component({
   selector: 'app-community-feed',
@@ -50,10 +50,10 @@ export class CommunityFeed implements OnInit {
     return this.followingAuthors.includes(author);
   }
 
-  constructor(private communityService: CommunityService) {}
+  constructor(private community: Community) {}
 
   ngOnInit(): void {
-    this.recipes = this.communityService.getRecipes();
+    this.recipes = this.community.getRecipes();
   }
 
   onImageSelected(event: Event): void {
@@ -90,7 +90,7 @@ export class CommunityFeed implements OnInit {
 
     const recipeData = this.recipeForm.getRawValue();
 
-    this.communityService.addRecipe({
+    this.community.addRecipe({
       name: recipeData.name.trim(),
       author: 'You',
       description: recipeData.instructions.trim(),
@@ -113,12 +113,12 @@ export class CommunityFeed implements OnInit {
   }
 
   toggleLike(recipe: Recipe): void {
-    this.communityService.toggleLike(recipe);
+    this.community.toggleLike(recipe);
   }
 
   addComment(recipe: Recipe): void {
 
-    const commentAdded = this.communityService.addComment(recipe);
+    const commentAdded = this.community.addComment(recipe);
 
     if (!commentAdded) {
       alert('Please write a comment first.');
@@ -127,7 +127,7 @@ export class CommunityFeed implements OnInit {
 
   submitReview(recipe: Recipe): void {
 
-    const reviewAdded = this.communityService.addReview(recipe);
+    const reviewAdded = this.community.addReview(recipe);
 
     if (!reviewAdded) {
       alert('Please select a rating and write a review.');
