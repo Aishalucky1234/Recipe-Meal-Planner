@@ -1,0 +1,31 @@
+<div class="following-feed">
+  <h2>Recipes from People You Follow</h2>
+
+  <div *ngIf="isLoading">
+    <p>Loading recipes...</p>
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && recipes.length === 0">
+    <p>No recipes from people you follow yet.</p>
+  </div>
+
+  <div *ngFor="let recipe of recipes" class="recipe-card">
+    <img
+      *ngIf="recipe.imageUrl"
+      [src]="recipe.imageUrl"
+      [alt]="recipe.title"
+    >
+
+    <h3>{{ recipe.title }}</h3>
+    <p>{{ recipe.description }}</p>
+    <p>Cuisine: {{ recipe.cuisine }}</p>
+
+    <button (click)="viewRecipe(recipe.id)">
+      View Recipe
+    </button>
+  </div>
+</div>

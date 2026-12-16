@@ -1,0 +1,41 @@
+
+<div class="shopping-container">
+  <h1>My Shopping List 🛒</h1>
+  <p>All the ingredients you need for your planned meals.</p>
+
+  <div class="shopping-card">
+    <h2>Shopping Ingredients</h2>
+
+    <div *ngIf="meals.length === 0">
+      No meals planned yet. Add recipes to your weekly meal planner first.
+    </div>
+
+    <div *ngIf="meals.length > 0 && shoppingItems.length === 0">
+      No ingredients found in your planned recipes.
+    </div>
+
+    <div
+      class="shopping-item"
+      *ngFor="let item of shoppingItems">
+
+      <label>
+        <input
+          type="checkbox"
+          [checked]="item.checked"
+          (change)="item.checked = !item.checked">
+
+        <span [class.purchased]="item.checked">
+          {{ item.name }}
+        </span>
+      </label>
+
+      <p>
+        Quantity: {{ item.quantities.join(', ') }}
+      </p>
+    </div>
+
+    <p *ngIf="shoppingItems.length > 0">
+      Total ingredients: {{ shoppingItems.length }}
+    </p>
+  </div>
+</div>

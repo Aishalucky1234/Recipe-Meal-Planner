@@ -1,0 +1,94 @@
+
+<div class="planner-container">
+
+  <header class="planner-header">
+    <div>
+      <h1>My Weekly Meal Planner 🍽️</h1>
+      <p>Plan your meals and make every day delicious!</p>
+    </div>
+    <button class="add-meal-btn" (click)="showForm = !showForm">
+      + Add Meal
+    </button>
+  </header>
+
+  <section class="week-section">
+    <h2>Your Weekly Plan</h2>
+    <p>Organize your breakfast, lunch, dinner and snacks.</p>
+
+    <div class="days-grid">
+      <div class="day-card" *ngFor="let day of days">
+        <h3>{{ day }}</h3>
+
+        <div class="meal-slot" *ngFor="let type of mealTypes">
+          <h4>{{ type }}</h4>
+
+          <p *ngIf="!getMeal(day, type)">No meal planned</p>
+
+          <div *ngIf="getMeal(day, type) as meal">
+            <p>{{ meal.name }}</p>
+            <button (click)="editMeal(day, type)">Edit</button>
+            <button (click)="deleteMeal(day, type)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="meal-form" *ngIf="showForm">
+    <h2>{{ editing ? 'Edit Meal' : 'Add a Meal' }}</h2>
+
+    <form [formGroup]="mealForm" (ngSubmit)="saveMeal()">
+
+      <label>Select Recipe</label>
+      <select formControlName="recipeId">
+        <option value="">Choose a recipe</option>
+        <option *ngFor="let recipe of recipes" [value]="recipe.id">
+          {{ recipe.title }}
+        </option>
+      </select>
+
+      <small *ngIf="mealForm.get('recipeId')?.invalid &&
+                    mealForm.get('recipeId')?.touched">
+        Please select a recipe.
+      </small>
+
+      <p *ngIf="recipes.length === 0">
+        No recipes available yet.
+      </p>
+
+      <label>Day</label>
+      <select formControlName="day">
+        <option value="">Choose a day</option>
+        <option *ngFor="let day of days" [value]="day">
+          {{ day }}
+        </option>
+      </select>
+
+      <small *ngIf="mealForm.get('day')?.invalid &&
+                    mealForm.get('day')?.touched">
+        Please select a day.
+      </small>
+
+      <label>Meal Type</label>
+      <select formControlName="type">
+        <option value="">Choose meal type</option>
+        <option *ngFor="let type of mealTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+
+      <small *ngIf="mealForm.get('type')?.invalid &&
+                    mealForm.get('type')?.touched">
+        Please select a meal type.
+      </small>
+
+      <button type="submit" [disabled]="recipes.length === 0">
+        {{ editing ? 'Update Meal' : 'Save Meal' }}
+      </button>
+
+      <button type="button" (click)="cancelForm()">Cancel</button>
+
+    </form>
+  </section>
+
+</div>

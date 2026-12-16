@@ -1,0 +1,137 @@
+
+.planner-container {
+  padding: 30px;
+  background: #f8f7f2;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #263b32;
+}
+
+.planner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+
+  h1 {
+    color: #315b45;
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #777;
+  }
+}
+
+.add-meal-btn {
+  background: #477b5b;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.week-section h2 {
+  color: #315b45;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.day-card {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+
+  h3 {
+    color: #477b5b;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+  }
+}
+
+.meal-slot {
+  background: #f5f8f3;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+
+  h4 {
+    margin: 0 0 8px;
+    color: #315b45;
+  }
+
+  button {
+    margin-right: 6px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #477b5b;
+    color: white;
+  }
+}
+
+.meal-form {
+  background: white;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 12px;
+  max-width: 450px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+
+  label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+
+  button {
+    margin-top: 18px;
+    margin-right: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #477b5b;
+    color: white;
+    cursor: pointer;
+  }
+
+  small {
+    color: #d44;
+  }
+}
+
+@media (max-width: 900px) {
+  .days-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .days-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
