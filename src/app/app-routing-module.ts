@@ -13,6 +13,8 @@ import { RecipeForm } from './pages/recipe-form/recipe-form';
 import { RecipeDetails } from './pages/recipe-details/recipe-details';
 import { RecipeDiscovery } from './pages/recipe-discovery/recipe-discovery';
 import { FollowingFeed } from './pages/following-feed/following-feed';
+import { MealPlanner } from './pages/meal-planner/meal-planner';
+import { ShoppingList } from './pages/shopping-list/shopping-list';
 
 const routes: Routes = [
   { path: 'home', component: Home },
@@ -22,6 +24,8 @@ const routes: Routes = [
   { path: 'users', component: Users },
 
   { path: 'following-feed', component: FollowingFeed },
+  { path: 'meal-planner', component: MealPlanner },
+  { path: 'shopping-list', component: ShoppingList },
 
   // Recipe management
   { path: 'my-recipes', component: RecipeList },

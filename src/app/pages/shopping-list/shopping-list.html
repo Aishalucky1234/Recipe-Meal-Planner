@@ -1,0 +1,77 @@
+
+<div class="shopping-container">
+
+  <header class="shopping-header">
+    <div>
+      <h1>My Shopping List 🛒</h1>
+      <p>All the ingredients you need for your planned meals.</p>
+    </div>
+  </header>
+
+  <div class="shopping-card">
+
+    <div class="shopping-title">
+      <h2>Shopping Ingredients</h2>
+
+      <p *ngIf="shoppingItems.length > 0">
+        {{ getPurchasedCount() }} of {{ getTotalCount() }} ingredients purchased
+      </p>
+    </div>
+
+    <div *ngIf="meals.length === 0" class="empty-message">
+      No meals planned yet. Add recipes to your weekly meal planner first.
+    </div>
+
+    <div
+      *ngIf="meals.length > 0 && shoppingItems.length === 0"
+      class="empty-message"
+    >
+      No ingredients found in your planned recipes.
+    </div>
+
+    <!-- CATEGORY SECTIONS -->
+    <div
+      *ngFor="let group of shoppingGroups"
+      class="category-section"
+    >
+
+      <div class="category-heading">
+        <h3>{{ group.icon }} {{ group.category }}</h3>
+        <span>{{ group.items.length }} items</span>
+      </div>
+
+      <div
+        *ngFor="let item of group.items"
+        class="shopping-item"
+      >
+
+        <label class="ingredient-label">
+          <input
+            type="checkbox"
+            [checked]="item.checked"
+            (change)="toggleItem(item)"
+          >
+
+          <span [class.purchased]="item.checked">
+            {{ item.name }}
+          </span>
+        </label>
+
+        <p class="quantity">
+          Quantity:
+          {{ item.quantities.length > 0
+            ? item.quantities.join(', ')
+            : 'Not specified' }}
+        </p>
+
+      </div>
+
+    </div>
+
+    <p *ngIf="shoppingItems.length > 0" class="total-count">
+      Total ingredients: {{ getTotalCount() }}
+    </p>
+
+  </div>
+
+</div>

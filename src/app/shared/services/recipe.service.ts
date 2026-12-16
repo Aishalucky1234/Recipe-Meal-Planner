@@ -1,7 +1,8 @@
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, forkJoin } from 'rxjs';
+
 import { Recipe, Nutrition } from '../../shared/models/recipe.model';
 import { firebaseConfig } from './firebase-config';
 
@@ -14,7 +15,7 @@ export class RecipeService {
 
   constructor(private http: HttpClient) {}
 
-  // Get the authentication token
+  // Get authentication token
   private getAuthUrl(): string {
     const token = localStorage.getItem('idToken');
 
@@ -115,7 +116,9 @@ export class RecipeService {
   // Get website-provided recipes
   getWebsiteRecipes(): Observable<Recipe[]> {
     const url =
-      firebaseConfig.databaseURL + '/websiteRecipes.json' + this.getAuthUrl();
+      firebaseConfig.databaseURL +
+      '/websiteRecipes.json' +
+      this.getAuthUrl();
 
     return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
       map(data => {
@@ -125,6 +128,19 @@ export class RecipeService {
 
         return Object.values(data);
       })
+    );
+  }
+
+  // Get all recipes: website recipes and user-posted recipes
+  getAllRecipes(): Observable<Recipe[]> {
+    return forkJoin({
+      userRecipes: this.getRecipes(),
+      websiteRecipes: this.getWebsiteRecipes()
+    }).pipe(
+      map(result => [
+        ...result.websiteRecipes,
+        ...result.userRecipes
+      ])
     );
   }
 

@@ -16,6 +16,8 @@ import { RecipeForm } from './pages/recipe-form/recipe-form';
 import { RecipeDetails } from './pages/recipe-details/recipe-details';
 import { RecipeDiscovery } from './pages/recipe-discovery/recipe-discovery';
 import { FollowingFeed } from './pages/following-feed/following-feed';
+import { MealPlanner } from './pages/meal-planner/meal-planner';
+import { ShoppingList } from './pages/shopping-list/shopping-list';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
@@ -34,7 +36,9 @@ import { RouterModule } from '@angular/router';
     RecipeForm,
     RecipeDetails,
     FollowingFeed,
-    RecipeDiscovery
+    RecipeDiscovery,
+    MealPlanner,
+    ShoppingList
   ],
 
   imports: [
