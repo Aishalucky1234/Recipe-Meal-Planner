@@ -1,0 +1,144 @@
+
+<div class="register-page">
+
+  <div class="register-content" *ngIf="!showSuccessScreen">
+
+    <div class="register-intro">
+      <span class="welcome-label">WELCOME TO FRESHBITE</span>
+
+      <h1>Good food.<br>Better planning.</h1>
+
+      <p>
+        Discover delicious recipes, organize your meals
+        and make every day a little tastier.
+      </p>
+
+      <div class="register-benefits">
+        <div class="benefit">
+          <span>🥗</span>
+          <p>Discover new recipes</p>
+        </div>
+
+        <div class="benefit">
+          <span>🍽️</span>
+          <p>Plan your weekly meals</p>
+        </div>
+
+        <div class="benefit">
+          <span>🛒</span>
+          <p>Organize your shopping</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="register-card">
+
+      <h2>Create Account</h2>
+
+      <p class="card-description">
+        Join FreshBite and start planning your meals!
+      </p>
+
+      <div class="success-message" *ngIf="successMessage">
+        <span class="success-icon">✓</span>
+        <div class="success-text">
+          <strong>Account created successfully!</strong>
+          <p>{{ successMessage }}</p>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        <span class="error-icon">!</span>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="Enter your email"
+          >
+
+          <small class="error-message"
+            *ngIf="registerForm.get('email')?.touched &&
+                   registerForm.get('email')?.hasError('required')">
+            Email is required.
+          </small>
+
+          <small class="error-message"
+            *ngIf="registerForm.get('email')?.touched &&
+                   registerForm.get('email')?.hasError('email')">
+            Please enter a valid email address.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="Enter your password"
+          >
+
+          <small class="error-message"
+            *ngIf="registerForm.get('password')?.touched &&
+                   registerForm.get('password')?.hasError('required')">
+            Password is required.
+          </small>
+
+          <small class="error-message"
+            *ngIf="registerForm.get('password')?.touched &&
+                   registerForm.get('password')?.hasError('minlength')">
+            Password must contain at least 6 characters.
+          </small>
+        </div>
+
+        <button
+          type="submit"
+          class="register-btn"
+          [disabled]="isLoading"
+        >
+          {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+        </button>
+
+      </form>
+
+      <p class="login-text">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- Welcome screen after successful registration -->
+  <div class="success-screen" *ngIf="showSuccessScreen">
+
+    <div class="success-check">✓</div>
+
+    <h1>Yay! Welcome to FreshBite!</h1>
+
+    <p class="success-subtitle">
+      We're so happy to have you here.
+    </p>
+
+    <p class="success-description">
+      Your account has been created successfully.
+      Get ready to discover delicious recipes and plan your meals!
+    </p>
+
+    <p class="redirect-text">
+      Taking you to the home page...
+    </p>
+
+  </div>
+
+</div>
