@@ -3,6 +3,7 @@ export interface Ingredient {
   name: string;
   quantity: string;
 }
+
 export interface Nutrition {
   calories: number;
   protein: number;
@@ -25,5 +26,8 @@ export interface Recipe {
   servings: number;
   createdAt: string;
   updatedAt: string;
-  
+
+  // Recipe sharing preference
+  // true = Public, false or undefined = Private
+  isPublic?: boolean;
 }

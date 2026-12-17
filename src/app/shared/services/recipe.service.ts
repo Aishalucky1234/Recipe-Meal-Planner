@@ -6,12 +6,33 @@ import { Observable, map, forkJoin } from 'rxjs';
 import { Recipe, Nutrition } from '../../shared/models/recipe.model';
 import { firebaseConfig } from './firebase-config';
 
+// Comment model
+export interface RecipeComment {
+  id?: string;
+  authorId: string;
+  author: string;
+  text: string;
+  createdAt: string;
+}
+
+// Review model
+export interface RecipeReview {
+  id?: string;
+  authorId: string;
+  author: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class RecipeService {
 
   private databaseUrl = firebaseConfig.databaseURL + '/recipes';
+
+  private communityUrl = firebaseConfig.databaseURL + '/community';
 
   constructor(private http: HttpClient) {}
 
@@ -31,13 +52,16 @@ export class RecipeService {
     const url = this.databaseUrl + '.json' + this.getAuthUrl();
 
     return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
-      map(data => {
-        if (!data) {
-          return [];
-        }
+      map(data => data ? Object.values(data) : [])
+    );
+  }
 
-        return Object.values(data);
-      })
+  // Get only publicly shared recipes
+  getPublicRecipes(): Observable<Recipe[]> {
+    return this.getRecipes().pipe(
+      map(recipes =>
+        recipes.filter(recipe => recipe.isPublic === true)
+      )
     );
   }
 
@@ -50,7 +74,7 @@ export class RecipeService {
     );
   }
 
-  // Get one user-posted recipe by ID
+  // Get one recipe by ID
   getRecipeById(id: string): Observable<Recipe | null> {
     const url =
       this.databaseUrl + '/' + id + '.json' + this.getAuthUrl();
@@ -58,7 +82,7 @@ export class RecipeService {
     return this.http.get<Recipe | null>(url);
   }
 
-  // Add a new user recipe
+  // Add a new recipe
   addRecipe(recipe: Recipe): Observable<any> {
     const url =
       this.databaseUrl + '/' + recipe.id + '.json' + this.getAuthUrl();
@@ -66,7 +90,7 @@ export class RecipeService {
     return this.http.put(url, recipe);
   }
 
-  // Update an existing user recipe
+  // Update an existing recipe
   updateRecipe(recipe: Recipe): Observable<any> {
     const url =
       this.databaseUrl + '/' + recipe.id + '.json' + this.getAuthUrl();
@@ -74,7 +98,7 @@ export class RecipeService {
     return this.http.put(url, recipe);
   }
 
-  // Delete a user recipe
+  // Delete a recipe
   deleteRecipe(id: string): Observable<any> {
     const url =
       this.databaseUrl + '/' + id + '.json' + this.getAuthUrl();
@@ -84,25 +108,17 @@ export class RecipeService {
 
   // Get IDs of users that the current user follows
   getFollowingUserIds(currentUserId: string): Observable<string[]> {
-    const followingUrl =
+    const url =
       firebaseConfig.databaseURL +
       '/following/' + currentUserId + '.json' +
       this.getAuthUrl();
 
-    return this.http.get<{ [key: string]: boolean } | null>(
-      followingUrl
-    ).pipe(
-      map(following => {
-        if (!following) {
-          return [];
-        }
-
-        return Object.keys(following);
-      })
+    return this.http.get<{ [key: string]: boolean } | null>(url).pipe(
+      map(data => data ? Object.keys(data) : [])
     );
   }
 
-  // Get recipes posted by users that I follow
+  // Get recipes from followed users
   getFollowingRecipes(followedUserIds: string[]): Observable<Recipe[]> {
     return this.getRecipes().pipe(
       map(recipes =>
@@ -121,17 +137,11 @@ export class RecipeService {
       this.getAuthUrl();
 
     return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
-      map(data => {
-        if (!data) {
-          return [];
-        }
-
-        return Object.values(data);
-      })
+      map(data => data ? Object.values(data) : [])
     );
   }
 
-  // Get all recipes: website recipes and user-posted recipes
+  // Get all recipes: website and user-posted recipes
   getAllRecipes(): Observable<Recipe[]> {
     return forkJoin({
       userRecipes: this.getRecipes(),
@@ -156,7 +166,7 @@ export class RecipeService {
     return this.http.put(url, recipe);
   }
 
-  // Get one website recipe by ID
+  // Get one website recipe
   getWebsiteRecipeById(id: string): Observable<Recipe | null> {
     const url =
       firebaseConfig.databaseURL +
@@ -197,4 +207,154 @@ export class RecipeService {
 
     return this.http.patch(url, { nutrition });
   }
+
+  // Get all likes for a recipe
+  getRecipeLikes(
+    recipeId: string
+  ): Observable<{ [userId: string]: boolean } | null> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/likes.json' +
+      this.getAuthUrl();
+
+    return this.http.get<{ [userId: string]: boolean } | null>(url);
+  }
+
+  // Like or unlike a recipe
+  setRecipeLike(
+    recipeId: string,
+    userId: string,
+    liked: boolean
+  ): Observable<any> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/likes/' + userId +
+      '.json' +
+      this.getAuthUrl();
+
+    if (liked) {
+      return this.http.put(url, true);
+    }
+
+    return this.http.delete(url);
+  }
+
+  // Get all comments for a recipe
+  getRecipeComments(
+    recipeId: string
+  ): Observable<RecipeComment[]> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/comments.json' +
+      this.getAuthUrl();
+
+    return this.http.get<{ [key: string]: RecipeComment } | null>(url).pipe(
+      map(data => {
+        if (!data) {
+          return [];
+        }
+
+        return Object.keys(data).map(id => ({
+          ...data[id],
+          id
+        }));
+      })
+    );
+  }
+
+  // Add a comment to a recipe
+  addRecipeComment(
+    recipeId: string,
+    comment: RecipeComment
+  ): Observable<{ name: string }> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/comments.json' +
+      this.getAuthUrl();
+
+    return this.http.post<{ name: string }>(url, comment);
+  }
+
+  // Delete a comment
+  deleteRecipeComment(
+    recipeId: string,
+    commentId: string
+  ): Observable<any> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/comments/' +
+      commentId +
+      '.json' +
+      this.getAuthUrl();
+
+    return this.http.delete(url);
+  }
+
+  // Get all reviews for a recipe
+  getRecipeReviews(
+    recipeId: string
+  ): Observable<RecipeReview[]> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/reviews.json' +
+      this.getAuthUrl();
+
+    return this.http.get<{ [key: string]: RecipeReview } | null>(url).pipe(
+      map(data => {
+        if (!data) {
+          return [];
+        }
+
+        return Object.keys(data).map(id => ({
+          ...data[id],
+          id
+        }));
+      })
+    );
+  }
+
+  // Add a review to a recipe
+  addRecipeReview(
+    recipeId: string,
+    review: RecipeReview
+  ): Observable<{ name: string }> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/reviews.json' +
+      this.getAuthUrl();
+
+    return this.http.post<{ name: string }>(url, review);
+  }
+
+  // Delete a review
+  deleteRecipeReview(
+    recipeId: string,
+    reviewId: string
+  ): Observable<any> {
+
+    const url =
+      this.communityUrl +
+      '/' + recipeId +
+      '/reviews/' +
+      reviewId +
+      '.json' +
+      this.getAuthUrl();
+
+    return this.http.delete(url);
+  }
+
 }

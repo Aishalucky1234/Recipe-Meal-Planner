@@ -8,81 +8,18 @@
     <button
       type="button"
       class="share-recipe-btn"
-      (click)="showForm = !showForm">
+      (click)="shareRecipe()">
       + Share Your Recipe
     </button>
   </header>
 
-  <!-- Share Recipe Form -->
-  <section class="share-form" *ngIf="showForm">
-    <h2>Share Your Recipe</h2>
-
-    <form
-      [formGroup]="recipeForm"
-      (ngSubmit)="shareRecipe(imageInput)">
-
-      <label>Recipe Name</label>
-      <input
-        type="text"
-        formControlName="name"
-        placeholder="Enter recipe name">
-
-      <small class="error-message"
-        *ngIf="recipeForm.controls.name.touched && recipeForm.controls.name.invalid">
-        Recipe name is required.
-      </small>
-
-      <label>Ingredients</label>
-      <textarea
-        formControlName="ingredients"
-        placeholder="Enter ingredients">
-      </textarea>
-
-      <small class="error-message"
-        *ngIf="recipeForm.controls.ingredients.touched && recipeForm.controls.ingredients.invalid">
-        Ingredients are required.
-      </small>
-
-      <label>Instructions</label>
-      <textarea
-        formControlName="instructions"
-        placeholder="Explain how to prepare your recipe">
-      </textarea>
-
-      <small class="error-message"
-        *ngIf="recipeForm.controls.instructions.touched && recipeForm.controls.instructions.invalid">
-        Instructions are required.
-      </small>
-
-      <label>Recipe Photo</label>
-      <input
-        #imageInput
-        type="file"
-        accept="image/*"
-        (change)="onImageSelected($event)">
-
-      <div class="form-actions">
-        <button type="submit" class="share-recipe-btn">
-          Share Recipe
-        </button>
-
-        <button
-          type="button"
-          class="cancel-btn"
-          (click)="showForm = false">
-          Cancel
-        </button>
-      </div>
-
-    </form>
-  </section>
-
   <!-- Community Feed -->
   <section class="community-feed">
+
     <h2>Community Feed</h2>
 
     <p *ngIf="recipes.length > 0">
-      See what other food lovers are sharing.
+      recipes shared by you and other food lovers.
     </p>
 
     <div class="recipe-posts">
@@ -93,178 +30,240 @@
       </p>
 
       <!-- Recipe Cards -->
-      <article class="recipe-card" *ngFor="let recipe of recipes">
+      <article
+        class="recipe-card"
+        *ngFor="let recipe of recipes">
 
         <div class="recipe-image">
+
           <img
             *ngIf="recipe.image"
             [src]="recipe.image"
             [alt]="recipe.name">
 
-          <span *ngIf="!recipe.image">{{ recipe.emoji }}</span>
+          <span *ngIf="!recipe.image">
+            {{ recipe.emoji }}
+          </span>
+
         </div>
 
         <div class="recipe-details">
+
           <h3>{{ recipe.name }}</h3>
 
+          <!-- Recipe Author and Follow -->
           <div class="recipe-author-row">
 
-  <p class="recipe-author">👤 {{ recipe.author }}</p>
+            <p class="recipe-author">
+              👤 {{ recipe.authorName }}
+            </p>
 
-  <button
-    type="button"
-    class="follow-btn"
-    (click)="toggleFollow(recipe.author)">
+            <button
+              *ngIf="!isOwnRecipe(recipe)"
+              type="button"
+              class="follow-btn"
+              (click)="toggleFollow(recipe.author)">
 
-    {{ isFollowing(recipe.author) ? 'Following' : 'Follow' }}
+              {{ isFollowing(recipe.author) ? 'Following' : 'Follow' }}
 
-  </button>
+            </button>
 
-</div>
+          </div>
+
           <!-- Recipe Ingredients -->
           <div class="recipe-ingredients">
+
             <strong>Ingredients:</strong>
             <p>{{ recipe.ingredients }}</p>
+
           </div>
 
           <!-- Recipe Instructions -->
           <div class="recipe-instructions">
+
             <strong>Instructions:</strong>
             <p>{{ recipe.instructions }}</p>
+
           </div>
 
+          <!-- Ratings and Reviews -->
+          <div class="rating-section">
 
-<!-- Ratings and Reviews -->
-<div class="rating-section">
+            <h4>Rate this Recipe</h4>
 
-  <h4>Rate this Recipe</h4>
+            <!-- Only allow rating other users' recipes -->
+            <div
+              class="star-rating"
+              *ngIf="!isOwnRecipe(recipe)">
 
-  <!-- 5 Star Rating: Always Visible -->
-  <div class="star-rating">
-    <button
-      type="button"
-      *ngFor="let star of [1, 2, 3, 4, 5]"
-      [class.active]="star <= recipe.selectedRating"
-      (click)="recipe.selectedRating = star">
-      ★
-    </button>
-  </div>
+              <button
+                type="button"
+                *ngFor="let star of [1, 2, 3, 4, 5]"
+                [class.active]="star <= recipe.selectedRating"
+                (click)="recipe.selectedRating = star">
 
-  <!-- Average Rating: Always Visible -->
-  <p>
-    Average Rating:
-    {{ recipe.averageRating | number:'1.1-1' }} / 5
-    ({{ recipe.reviews.length }} Reviews)
-  </p>
+                ★
 
-  <!-- Write a Review Button -->
-  <button
-    type="button"
-    class="write-review-btn"
-    (click)="recipe.showReviewForm = !recipe.showReviewForm">
+              </button>
 
-    {{ recipe.showReviewForm ? 'Cancel Review' : 'Write a Review' }}
+            </div>
 
-  </button>
+            <p *ngIf="isOwnRecipe(recipe)">
+              
+            </p>
 
-  <!-- Review Form: Only Appears When Clicked -->
-  <div class="write-review-form" *ngIf="recipe.showReviewForm">
+            <!-- Average Rating -->
+            <p>
+              Average Rating:
+              {{ recipe.averageRating | number:'1.1-1' }} / 5
+              ({{ recipe.reviews.length }} Reviews)
+            </p>
 
-    <textarea
-      [(ngModel)]="recipe.newReview"
-      [ngModelOptions]="{standalone: true}"
-      placeholder="Write your experience with this recipe...">
-    </textarea>
+            <!-- Write a Review Button -->
+            <button
+              *ngIf="!isOwnRecipe(recipe)"
+              type="button"
+              class="write-review-btn"
+              (click)="recipe.showReviewForm = !recipe.showReviewForm">
 
-    <button
-      type="button"
-      class="submit-review-btn"
-      (click)="submitReview(recipe)">
-      Submit Review
-    </button>
+              {{ recipe.showReviewForm ? 'Cancel Review' : 'Write a Review' }}
 
-  </div>
+            </button>
 
-  <!-- Ratings & Reviews: Always Visible -->
-  <div class="review-list">
+            <!-- Review Form -->
+            <div
+              class="write-review-form"
+              *ngIf="recipe.showReviewForm && !isOwnRecipe(recipe)">
 
-    <h4>Ratings & Reviews</h4>
+              <textarea
+                [(ngModel)]="recipe.newReview"
+                [ngModelOptions]="{standalone: true}"
+                placeholder="Write your experience with this recipe...">
+              </textarea>
 
-    <p *ngIf="recipe.reviews.length === 0">
-      No reviews yet.
-    </p>
+              <button
+                type="button"
+                class="submit-review-btn"
+                (click)="submitReview(recipe)">
 
-    <div
-      class="review-item"
-      *ngFor="let review of recipe.reviews">
+                Submit Review
 
-      <strong>{{ review.author }}</strong>
+              </button>
 
-      <div class="review-stars">
-        <span
-          *ngFor="let star of [1, 2, 3, 4, 5]"
-          [class.active]="star <= review.rating">
-          ★
-        </span>
-      </div>
+            </div>
 
-      <p>{{ review.comment }}</p>
+            <!-- Ratings and Reviews List -->
+            <div class="review-list">
 
-    </div>
+              <h4>Ratings & Reviews</h4>
 
-  </div>
+              <p *ngIf="recipe.reviews.length === 0">
+                No reviews yet.
+              </p>
 
-</div>
+              <div
+                class="review-item"
+                *ngFor="let review of recipe.reviews">
+
+                <strong>{{ review.author }}</strong>
+
+                <div class="review-stars">
+
+                  <span
+                    *ngFor="let star of [1, 2, 3, 4, 5]"
+                    [class.active]="star <= review.rating">
+
+                    ★
+
+                  </span>
+
+                </div>
+
+                <p>{{ review.comment }}</p>
+
+              </div>
+
+            </div>
+
+          </div>
 
           <!-- Likes and Comments -->
           <div class="recipe-actions">
+
             <button
+              *ngIf="!isOwnRecipe(recipe)"
               type="button"
               (click)="toggleLike(recipe)"
               [class.liked]="recipe.isLiked">
+
               ❤️ {{ recipe.likes }} Likes
+
             </button>
+
+            <span *ngIf="isOwnRecipe(recipe)">
+              ❤️ {{ recipe.likes }} Likes
+            </span>
 
             <button
               type="button"
               (click)="recipe.showComments = !recipe.showComments">
+
               💬 {{ recipe.comments }} Comments
+
             </button>
+
           </div>
 
           <!-- Comments Section -->
-          <div class="comments-section" *ngIf="recipe.showComments">
+          <div
+            class="comments-section"
+            *ngIf="recipe.showComments">
 
             <h4>Comments</h4>
 
             <div *ngIf="recipe.commentList.length > 0">
+
               <p *ngFor="let comment of recipe.commentList">
                 {{ comment }}
               </p>
+
             </div>
 
             <p *ngIf="recipe.commentList.length === 0">
               No comments yet.
             </p>
 
-            <textarea
-              [(ngModel)]="recipe.newComment"
-              [ngModelOptions]="{standalone: true}"
-              placeholder="Write your comment...">
-            </textarea>
+            <!-- Only allow commenting on other users' recipes -->
+            <div *ngIf="!isOwnRecipe(recipe)">
 
-            <button
-              type="button"
-              (click)="addComment(recipe)">
-              Post Comment
-            </button>
+              <textarea
+                [(ngModel)]="recipe.newComment"
+                [ngModelOptions]="{standalone: true}"
+                placeholder="Write your comment...">
+              </textarea>
+
+              <button
+                type="button"
+                (click)="addComment(recipe)">
+
+                Post Comment
+
+              </button>
+
+            </div>
+
+            <p *ngIf="isOwnRecipe(recipe)">
+              
+            </p>
 
           </div>
 
         </div>
+
       </article>
 
     </div>
+
   </section>
 
 </div>

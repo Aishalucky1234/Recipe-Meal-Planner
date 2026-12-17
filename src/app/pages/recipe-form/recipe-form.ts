@@ -27,18 +27,29 @@ export class RecipeForm implements OnInit {
   ) {}
 
   ngOnInit(): void {
+
+    // Check whether the form was opened from Community
+    const shareFromCommunity =
+      this.route.snapshot.queryParamMap.get('share') === 'public';
+
     this.recipeForm = this.fb.group({
       title: ['', Validators.required],
       description: ['', Validators.required],
       cuisine: ['', Validators.required],
+
       ingredients: this.fb.array([
         this.createIngredient()
       ]),
+
       instructions: this.fb.array([
         this.fb.control('', Validators.required)
       ]),
+
       cookingTime: [null, [Validators.required, Validators.min(1)]],
-      servings: [null, [Validators.required, Validators.min(1)]]
+      servings: [null, [Validators.required, Validators.min(1)]],
+
+      // Public or Private sharing preference
+      isPublic: [shareFromCommunity]
     });
 
     this.recipeId = this.route.snapshot.paramMap.get('id');
@@ -127,7 +138,10 @@ export class RecipeForm implements OnInit {
           description: recipe.description,
           cuisine: recipe.cuisine,
           cookingTime: recipe.cookingTime,
-          servings: recipe.servings
+          servings: recipe.servings,
+
+          // Existing recipes without this property stay private
+          isPublic: recipe.isPublic === true
         });
 
         this.ingredients.clear();
@@ -186,7 +200,10 @@ export class RecipeForm implements OnInit {
       userId: this.loadedRecipe?.userId || userId,
       imageUrl: this.selectedImage,
       createdAt: this.loadedRecipe?.createdAt || now,
-      updatedAt: now
+      updatedAt: now,
+
+      // Save the user's sharing decision
+      isPublic: this.recipeForm.get('isPublic')?.value === true
     };
 
     const request = this.isEditMode

@@ -1,3 +1,4 @@
+
 import { Injectable } from '@angular/core';
 
 export interface Review {
@@ -7,16 +8,21 @@ export interface Review {
 }
 
 export interface Recipe {
+  recipeId?: string;
+
   name: string;
   author: string;
+  authorName: string;
   description: string;
   ingredients: string;
   instructions: string;
   image: string;
   emoji: string;
+
   likes: number;
   comments: number;
   isLiked: boolean;
+
   showComments: boolean;
   commentList: string[];
   newComment: string;
@@ -31,7 +37,7 @@ export interface Recipe {
 @Injectable({
   providedIn: 'root'
 })
-export class Community{
+export class Community {
 
   private recipes: Recipe[] = [];
 
@@ -40,7 +46,8 @@ export class Community{
   }
 
   addRecipe(
-    recipe: Omit<Recipe,
+    recipe: Omit<
+      Recipe,
       'reviews' |
       'averageRating' |
       'selectedRating' |
@@ -101,7 +108,8 @@ export class Community{
       0
     );
 
-    recipe.averageRating = totalRating / recipe.reviews.length;
+    recipe.averageRating =
+      totalRating / recipe.reviews.length;
 
     recipe.selectedRating = 0;
     recipe.newReview = '';

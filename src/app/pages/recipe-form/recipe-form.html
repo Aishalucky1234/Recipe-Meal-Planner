@@ -37,6 +37,29 @@
       </small>
     </section>
 
+    <!-- Recipe Visibility -->
+    <section class="form-section">
+      <h2>Recipe Visibility</h2>
+
+      <p>Choose who can see your recipe.</p>
+
+      <label class="visibility-option">
+        <input type="radio" formControlName="isPublic" [value]="true">
+        <span>
+          <strong>Share Publicly</strong>
+          <small>Your recipe will appear on the Community Page for other users.</small>
+        </span>
+      </label>
+
+      <label class="visibility-option">
+        <input type="radio" formControlName="isPublic" [value]="false">
+        <span>
+          <strong>Keep Private</strong>
+          <small>Your recipe will only appear under My Recipes.</small>
+        </span>
+      </label>
+    </section>
+
     <!-- Recipe Image -->
     <section class="form-section">
       <h2>Recipe Photo</h2>
@@ -54,7 +77,6 @@
       <h2>Ingredients</h2>
 
       <div formArrayName="ingredients">
-
         <div class="dynamic-row"
              *ngFor="let ingredient of ingredients.controls; let i = index"
              [formGroupName]="i">
@@ -69,9 +91,7 @@
                   (click)="removeIngredient(i)">
             Remove
           </button>
-
         </div>
-
       </div>
 
       <button type="button" class="secondary-btn"
@@ -85,7 +105,6 @@
       <h2>Cooking Instructions</h2>
 
       <div formArrayName="instructions">
-
         <div class="dynamic-row"
              *ngFor="let instruction of instructions.controls; let i = index">
 
@@ -98,9 +117,7 @@
                   (click)="removeInstruction(i)">
             Remove
           </button>
-
         </div>
-
       </div>
 
       <button type="button" class="secondary-btn"
@@ -114,7 +131,6 @@
       <h2>Cooking Details</h2>
 
       <div class="details-grid">
-
         <div>
           <label>Cooking Time (minutes) *</label>
           <input type="number" formControlName="cookingTime"
@@ -126,7 +142,6 @@
           <input type="number" formControlName="servings"
                  min="1" placeholder="e.g. 4">
         </div>
-
       </div>
     </section>
 
