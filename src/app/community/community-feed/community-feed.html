@@ -1,9 +1,12 @@
 
 <div class="community-page">
 
+  <!-- Community Header -->
   <header class="community-header">
-    <h1>Community</h1>
-    <p>Discover recipes and share your cooking inspiration.</p>
+    <div class="community-header-content">
+      <h1>Good food. Better together.</h1>
+      <p>Discover delicious recipes and share your cooking inspiration with the FreshBite community.</p>
+    </div>
 
     <button
       type="button"
@@ -16,24 +19,27 @@
   <!-- Community Feed -->
   <section class="community-feed">
 
-    <h2>Community Feed</h2>
+    <div class="feed-heading">
+      <div>
+        <h2>Community Feed</h2>
+        <p>Recipes shared by you and other food lovers.</p>
+      </div>
+    </div>
 
-    <p *ngIf="recipes.length > 0">
-      recipes shared by you and other food lovers.
-    </p>
+    <!-- Empty Feed Message -->
+    <div *ngIf="recipes.length === 0" class="empty-feed">
+      <h3>No recipes shared yet</h3>
+      <p>Be the first to share a delicious recipe with the community!</p>
+    </div>
 
+    <!-- Recipe Grid -->
     <div class="recipe-posts">
 
-      <!-- Empty Feed Message -->
-      <p *ngIf="recipes.length === 0" class="empty-feed">
-        No recipes shared yet. Be the first to share one!
-      </p>
-
-      <!-- Recipe Cards -->
       <article
         class="recipe-card"
         *ngFor="let recipe of recipes">
 
+        <!-- Recipe Image -->
         <div class="recipe-image">
 
           <img
@@ -42,16 +48,17 @@
             [alt]="recipe.name">
 
           <span *ngIf="!recipe.image">
-            {{ recipe.emoji }}
+            {{ recipe.emoji || '🍽️' }}
           </span>
 
         </div>
 
+        <!-- Recipe Information -->
         <div class="recipe-details">
 
           <h3>{{ recipe.name }}</h3>
 
-          <!-- Recipe Author and Follow -->
+          <!-- Author -->
           <div class="recipe-author-row">
 
             <p class="recipe-author">
@@ -70,28 +77,23 @@
 
           </div>
 
-          <!-- Recipe Ingredients -->
+          <!-- Ingredients -->
           <div class="recipe-ingredients">
-
-            <strong>Ingredients:</strong>
+            <strong>Ingredients</strong>
             <p>{{ recipe.ingredients }}</p>
-
           </div>
 
-          <!-- Recipe Instructions -->
+          <!-- Instructions -->
           <div class="recipe-instructions">
-
-            <strong>Instructions:</strong>
+            <strong>Instructions</strong>
             <p>{{ recipe.instructions }}</p>
-
           </div>
 
-          <!-- Ratings and Reviews -->
+          <!-- Ratings -->
           <div class="rating-section">
 
             <h4>Rate this Recipe</h4>
 
-            <!-- Only allow rating other users' recipes -->
             <div
               class="star-rating"
               *ngIf="!isOwnRecipe(recipe)">
@@ -101,25 +103,17 @@
                 *ngFor="let star of [1, 2, 3, 4, 5]"
                 [class.active]="star <= recipe.selectedRating"
                 (click)="recipe.selectedRating = star">
-
                 ★
-
               </button>
 
             </div>
 
-            <p *ngIf="isOwnRecipe(recipe)">
-              
-            </p>
-
-            <!-- Average Rating -->
             <p>
               Average Rating:
               {{ recipe.averageRating | number:'1.1-1' }} / 5
               ({{ recipe.reviews.length }} Reviews)
             </p>
 
-            <!-- Write a Review Button -->
             <button
               *ngIf="!isOwnRecipe(recipe)"
               type="button"
@@ -145,14 +139,12 @@
                 type="button"
                 class="submit-review-btn"
                 (click)="submitReview(recipe)">
-
                 Submit Review
-
               </button>
 
             </div>
 
-            <!-- Ratings and Reviews List -->
+            <!-- Reviews -->
             <div class="review-list">
 
               <h4>Ratings & Reviews</h4>
@@ -168,15 +160,11 @@
                 <strong>{{ review.author }}</strong>
 
                 <div class="review-stars">
-
                   <span
                     *ngFor="let star of [1, 2, 3, 4, 5]"
                     [class.active]="star <= review.rating">
-
                     ★
-
                   </span>
-
                 </div>
 
                 <p>{{ review.comment }}</p>
@@ -214,7 +202,7 @@
 
           </div>
 
-          <!-- Comments Section -->
+          <!-- Comments -->
           <div
             class="comments-section"
             *ngIf="recipe.showComments">
@@ -222,18 +210,15 @@
             <h4>Comments</h4>
 
             <div *ngIf="recipe.commentList.length > 0">
-
               <p *ngFor="let comment of recipe.commentList">
                 {{ comment }}
               </p>
-
             </div>
 
             <p *ngIf="recipe.commentList.length === 0">
               No comments yet.
             </p>
 
-            <!-- Only allow commenting on other users' recipes -->
             <div *ngIf="!isOwnRecipe(recipe)">
 
               <textarea
@@ -245,16 +230,10 @@
               <button
                 type="button"
                 (click)="addComment(recipe)">
-
                 Post Comment
-
               </button>
 
             </div>
-
-            <p *ngIf="isOwnRecipe(recipe)">
-              
-            </p>
 
           </div>
 
