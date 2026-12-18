@@ -1,0 +1,55 @@
+
+<div class="saved-container">
+
+  <div class="page-header">
+    <h1>My Saved Recipes</h1>
+    <p>All your favorite recipes in one place.</p>
+  </div>
+
+  <div *ngIf="recipes.length > 0" class="recipe-grid">
+
+    <div class="recipe-card" *ngFor="let recipe of recipes">
+
+      <img [src]="recipe.imageUrl" [alt]="recipe.title">
+
+      <div class="recipe-info">
+
+        <h3>{{ recipe.title }}</h3>
+
+        <p>{{ recipe.description }}</p>
+
+        <div class="recipe-meta">
+          <span>{{ recipe.cuisine }}</span>
+          <span>{{ recipe.category }}</span>
+          <span>{{ recipe.cookingTime }} min</span>
+          <span>{{ recipe.servings }} servings</span>
+        </div>
+
+       <div class="recipe-actions">
+
+  <button
+    class="view-button"
+    (click)="viewRecipe(recipe.id)">
+    View Recipe
+  </button>
+
+  <button
+    class="remove-button"
+    (click)="removeSavedRecipe(recipe.id)">
+    ♥ Remove
+  </button>
+
+</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="recipes.length === 0" class="no-results">
+    <h3>No saved recipes yet</h3>
+    <p>Visit Discover Recipes and save the recipes you like!</p>
+  </div>
+
+</div>

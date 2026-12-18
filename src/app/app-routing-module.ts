@@ -17,7 +17,7 @@ import { RecipeDiscovery } from './pages/recipe-discovery/recipe-discovery';
 import { FollowingFeed } from './pages/following-feed/following-feed';
 import { MealPlanner } from './pages/meal-planner/meal-planner';
 import { ShoppingList } from './pages/shopping-list/shopping-list';
-
+import { SavedRecipes } from './pages/saved-recipes/saved-recipes';
 const routes: Routes = [
   { path: 'home', component: Home },
   { path: 'register', component: Register },
@@ -30,7 +30,7 @@ const routes: Routes = [
   { path: 'following-feed', component: FollowingFeed },
   { path: 'meal-planner', component: MealPlanner },
   { path: 'shopping-list', component: ShoppingList },
-
+  { path: 'saved-recipes', component: SavedRecipes },
   // Recipe management
   { path: 'my-recipes', component: RecipeList },
   { path: 'recipes/new', component: RecipeForm },

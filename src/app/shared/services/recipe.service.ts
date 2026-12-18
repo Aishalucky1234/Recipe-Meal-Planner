@@ -5,6 +5,7 @@ import { Observable, map, forkJoin } from 'rxjs';
 
 import { Recipe, Nutrition } from '../../shared/models/recipe.model';
 import { firebaseConfig } from './firebase-config';
+import { AuthService } from './auth.service';
 
 // Comment model
 export interface RecipeComment {
@@ -34,7 +35,8 @@ export class RecipeService {
 
   private communityUrl = firebaseConfig.databaseURL + '/community';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, 
+    private authService: AuthService) {}
 
   // Get authentication token
   private getAuthUrl(): string {
@@ -130,17 +132,16 @@ export class RecipeService {
   }
 
   // Get website-provided recipes
-  getWebsiteRecipes(): Observable<Recipe[]> {
-    const url =
-      firebaseConfig.databaseURL +
-      '/websiteRecipes.json' +
-      this.getAuthUrl();
+  // Get website-provided recipes (public access)
+getWebsiteRecipes(): Observable<Recipe[]> {
+  const url =
+    firebaseConfig.databaseURL +
+    '/websiteRecipes.json';
 
-    return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
-      map(data => data ? Object.values(data) : [])
-    );
-  }
-
+  return this.http.get<{ [key: string]: Recipe } | null>(url).pipe(
+    map(data => data ? Object.values(data) : [])
+  );
+}
   // Get all recipes: website and user-posted recipes
   getAllRecipes(): Observable<Recipe[]> {
     return forkJoin({
@@ -165,18 +166,16 @@ export class RecipeService {
 
     return this.http.put(url, recipe);
   }
+// Get one website recipe (public access)
+getWebsiteRecipeById(id: string): Observable<Recipe | null> {
+  const url =
+    firebaseConfig.databaseURL +
+    '/websiteRecipes/' +
+    id +
+    '.json';
 
-  // Get one website recipe
-  getWebsiteRecipeById(id: string): Observable<Recipe | null> {
-    const url =
-      firebaseConfig.databaseURL +
-      '/websiteRecipes/' +
-      id +
-      '.json' +
-      this.getAuthUrl();
-
-    return this.http.get<Recipe | null>(url);
-  }
+  return this.http.get<Recipe | null>(url);
+}
 
   // Update website recipe category
   updateWebsiteRecipeCategory(
@@ -352,6 +351,60 @@ export class RecipeService {
       '/reviews/' +
       reviewId +
       '.json' +
+      this.getAuthUrl();
+
+    return this.http.delete(url);
+  }
+
+
+
+  // Get saved recipe IDs for the current user
+  getSavedRecipeIds(): Observable<string[]> {
+    const userId = localStorage.getItem('userUID');
+
+    if (!userId) {
+      throw new Error('Please log in first.');
+    }
+
+    const url =
+      firebaseConfig.databaseURL +
+      '/savedRecipes/' + userId + '.json' +
+      this.getAuthUrl();
+
+    return this.http.get<{ [key: string]: boolean } | null>(url).pipe(
+      map(data => data ? Object.keys(data) : [])
+    );
+  }
+
+  // Save a recipe
+  saveRecipe(recipeId: string): Observable<any> {
+    const userId = localStorage.getItem('userUID');
+
+    if (!userId) {
+      throw new Error('Please log in first.');
+    }
+
+    const url =
+      firebaseConfig.databaseURL +
+      '/savedRecipes/' + userId + '/' +
+      recipeId + '.json' +
+      this.getAuthUrl();
+
+    return this.http.put(url, true);
+  }
+
+  // Remove a saved recipe
+  unsaveRecipe(recipeId: string): Observable<any> {
+    const userId = localStorage.getItem('userUID');
+
+    if (!userId) {
+      throw new Error('Please log in first.');
+    }
+
+    const url =
+      firebaseConfig.databaseURL +
+      '/savedRecipes/' + userId + '/' +
+      recipeId + '.json' +
       this.getAuthUrl();
 
     return this.http.delete(url);

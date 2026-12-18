@@ -16,7 +16,7 @@ export class RecipeDetails implements OnInit {
   loading = true;
   isOwner = false;
   isWebsiteRecipe = false;
-
+  returnToSavedRecipes = false;
   constructor(
     private recipeService: RecipeService,
     private route: ActivatedRoute,
@@ -26,6 +26,8 @@ export class RecipeDetails implements OnInit {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
+    this.returnToSavedRecipes =
+  this.route.snapshot.queryParamMap.get('from') === 'saved-recipes';
 
     console.log('Recipe ID from URL:', id);
 
@@ -103,10 +105,14 @@ export class RecipeDetails implements OnInit {
   }
 
   goBack(): void {
-    if (this.isWebsiteRecipe) {
-      this.router.navigate(['/recipes']);
+  if (this.isWebsiteRecipe) {
+    if (this.returnToSavedRecipes) {
+      this.router.navigate(['/saved-recipes']);
     } else {
-      this.router.navigate(['/my-recipes']);
+      this.router.navigate(['/recipes']);
     }
+  } else {
+    this.router.navigate(['/my-recipes']);
   }
+}
 }

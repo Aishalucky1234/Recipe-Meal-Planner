@@ -3,7 +3,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { Recipe, Nutrition } from '../../shared/models/recipe.model';
 import { RecipeService } from '../../shared/services/recipe.service';
-
+import { AuthService } from '../../shared/services/auth.service';
 @Component({
   selector: 'app-recipe-discovery',
   standalone: false,
@@ -14,7 +14,7 @@ export class RecipeDiscovery implements OnInit {
 
   recipes: Recipe[] = [];
   filteredRecipes: Recipe[] = [];
-
+  savedRecipeIds: string[] = [];
   searchText = '';
   selectedCuisine = '';
   selectedTime = '';
@@ -24,11 +24,13 @@ export class RecipeDiscovery implements OnInit {
   constructor(
     private recipeService: RecipeService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
     this.loadRecipes();
+     this.loadSavedRecipes();
   }
 
   // Load all recipes from Firebase
@@ -85,11 +87,52 @@ console.log('Number of recipes:', this.recipes.length);
   viewRecipe(id: string): void {
     this.router.navigate(['/recipes', id]);
   }
-  
+  loadSavedRecipes(): void {
+  if (!this.authService.isLoggedIn()) {
+    return;
+  }
 
- 
+  this.recipeService.getSavedRecipeIds().subscribe({
+    next: (ids) => {
+      this.savedRecipeIds = ids;
+      this.cdr.detectChanges();
+    },
+    error: (error) => {
+      console.error('Error loading saved recipes:', error);
+    }
+  });
+}
+toggleSaveRecipe(recipeId: string): void {
+  if (!this.authService.isLoggedIn()) {
+    alert('Please log in to save recipes.');
+    this.router.navigate(['/login']);
+    return;
+  }
 
- 
+  const isSaved = this.savedRecipeIds.includes(recipeId);
+
+  const request = isSaved
+    ? this.recipeService.unsaveRecipe(recipeId)
+    : this.recipeService.saveRecipe(recipeId);
+
+  request.subscribe({
+    next: () => {
+      if (isSaved) {
+        this.savedRecipeIds = this.savedRecipeIds.filter(
+          id => id !== recipeId
+        );
+      } else {
+        this.savedRecipeIds = [...this.savedRecipeIds, recipeId];
+      }
+
+      this.cdr.detectChanges();
+    },
+    error: (error) => {
+      console.error('Error saving recipe:', error);
+      alert('Could not update saved recipe. Please try again.');
+    }
+  });
+}
 }
 
 

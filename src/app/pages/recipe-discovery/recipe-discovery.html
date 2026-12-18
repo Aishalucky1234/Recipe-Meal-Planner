@@ -78,9 +78,19 @@
           <span>{{ recipe.servings }} servings</span>
         </div>
 
-        <button (click)="viewRecipe(recipe.id)">
-          View Recipe
-        </button>
+        <div class="recipe-actions">
+
+  <button (click)="viewRecipe(recipe.id)">
+    View Recipe
+  </button>
+
+  <button
+    (click)="toggleSaveRecipe(recipe.id)"
+    [class.saved]="savedRecipeIds.includes(recipe.id)">
+    {{ savedRecipeIds.includes(recipe.id) ? '♥ Saved' : '♡ Save' }}
+  </button>
+
+</div>
 
       </div>
 
