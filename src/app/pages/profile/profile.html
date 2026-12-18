@@ -1,0 +1,114 @@
+
+<div class="profile-page">
+  <div class="profile-card">
+
+    <h1>My Profile</h1>
+    <p class="profile-subtitle">
+      Manage your FreshBite account
+    </p>
+
+    <!-- Profile Picture -->
+    <div class="profile-picture-container">
+
+      <div class="profile-picture">
+        <img
+          *ngIf="profilePicture"
+          [src]="profilePicture"
+          alt="Profile picture"
+        >
+
+        <div *ngIf="!profilePicture" class="default-avatar">
+          👤
+        </div>
+      </div>
+
+      <label
+        for="profileImage"
+        class="upload-picture-button"
+        title="Change profile picture"
+      >
+        +
+      </label>
+
+      <input
+        type="file"
+        id="profileImage"
+        accept="image/jpeg,image/png,image/webp"
+        class="hidden-file-input"
+        (change)="onFileSelected($event)"
+      >
+
+    </div>
+
+    <h2>{{ username }}</h2>
+    <p class="email">{{ email }}</p>
+
+    <!-- Messages -->
+    <p class="success-message" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+
+    <p class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <!-- My Recipes -->
+    <div class="profile-section">
+      <h3>My Recipes</h3>
+
+      <p class="section-description">
+        Recipes you have shared with the FreshBite community.
+      </p>
+
+      <div class="empty-state">
+        <span>🍽️</span>
+        <p>You haven't posted any recipes yet.</p>
+      </div>
+    </div>
+
+    <!-- Followers -->
+    <div class="profile-section">
+      <h3>Followers ({{ followers.length }})</h3>
+
+      <div *ngIf="followers.length === 0" class="empty-state">
+        <span>👥</span>
+        <p>You don't have any followers yet.</p>
+      </div>
+
+      <div *ngFor="let user of followers" class="user-item">
+        <img
+          *ngIf="user.profilePicture"
+          [src]="user.profilePicture"
+          alt="User picture"
+        >
+
+        <span *ngIf="!user.profilePicture">👤</span>
+
+        <p>{{ user.username || user.email }}</p>
+      </div>
+    </div>
+
+    <!-- Following -->
+    <div class="profile-section">
+      <h3>Following ({{ following.length }})</h3>
+
+      <div *ngIf="following.length === 0" class="empty-state">
+        <span>💚</span>
+        <p>You aren't following anyone yet.</p>
+      </div>
+
+      <div *ngFor="let user of following" class="user-item">
+        <img
+          *ngIf="user.profilePicture"
+          [src]="user.profilePicture"
+          alt="User picture"
+        >
+
+        <span *ngIf="!user.profilePicture">👤</span>
+
+        <p>{{ user.username || user.email }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>
