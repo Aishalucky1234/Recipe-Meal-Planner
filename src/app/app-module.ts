@@ -28,6 +28,7 @@ import { FollowingFeed } from './pages/following-feed/following-feed';
 import { MealPlanner } from './pages/meal-planner/meal-planner';
 import { ShoppingList } from './pages/shopping-list/shopping-list';
 import { SavedRecipes } from './pages/saved-recipes/saved-recipes';
+import { NotFound } from './pages/not-found/not-found';
 @NgModule({
   declarations: [
     App,
@@ -46,6 +47,7 @@ import { SavedRecipes } from './pages/saved-recipes/saved-recipes';
     MealPlanner,
     ShoppingList,
     SavedRecipes,
+    NotFound,
   ],
 
   imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule, ReactiveFormsModule],

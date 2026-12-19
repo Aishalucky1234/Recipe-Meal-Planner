@@ -18,6 +18,7 @@ import { FollowingFeed } from './pages/following-feed/following-feed';
 import { MealPlanner } from './pages/meal-planner/meal-planner';
 import { ShoppingList } from './pages/shopping-list/shopping-list';
 import { SavedRecipes } from './pages/saved-recipes/saved-recipes';
+import { NotFound } from './pages/not-found/not-found';
 const routes: Routes = [
   { path: 'home', component: Home },
   { path: 'register', component: Register },
@@ -42,7 +43,12 @@ const routes: Routes = [
   // Recipe details
   { path: 'recipes/:id', component: RecipeDetails },
 
-  { path: '', redirectTo: 'home', pathMatch: 'full' }
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+
+
+  // Other routes...
+
+  { path: '**', component: NotFound }
 ];
 
 @NgModule({
