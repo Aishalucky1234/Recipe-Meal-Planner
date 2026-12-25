@@ -1,0 +1,149 @@
+
+<div class="recipe-container">
+
+  <div class="page-header">
+
+    <div>
+      <h1>My Recipes</h1>
+
+      <p *ngIf="shareMode">
+        Select an existing recipe to share with the Community.
+      </p>
+
+      <p *ngIf="!shareMode">
+        Manage all the delicious recipes you've created.
+      </p>
+    </div>
+
+    <button
+      class="add-btn"
+      type="button"
+      (click)="addRecipe()">
+
+      + Add New Recipe
+
+    </button>
+
+  </div>
+
+  <!-- Display recipes -->
+  <div
+    class="recipe-grid"
+    *ngIf="recipes.length > 0">
+
+    <div
+      class="recipe-card"
+      *ngFor="let recipe of recipes">
+
+      <img
+        [src]="recipe.imageUrl || 'assets/default-recipe.jpg'"
+        [alt]="recipe.title"
+        class="recipe-image">
+
+      <div class="recipe-info">
+
+        <h2>{{ recipe.title }}</h2>
+
+        <p>{{ recipe.description }}</p>
+
+        <div class="recipe-meta">
+
+          <span>{{ recipe.cuisine }}</span>
+
+          <span>{{ recipe.cookingTime }} minutes</span>
+
+        </div>
+
+        <!-- Recipe visibility -->
+        <p class="recipe-visibility">
+
+          <span *ngIf="recipe.isPublic === true">
+            🌍 Public
+          </span>
+
+          <span *ngIf="recipe.isPublic !== true">
+            🔒 Private
+          </span>
+
+        </p>
+
+        <!-- Recipe actions -->
+        <div class="recipe-actions">
+
+          <button
+            type="button"
+            (click)="viewRecipe(recipe.id)">
+
+            View
+
+          </button>
+
+          <button
+            type="button"
+            (click)="editRecipe(recipe.id)">
+
+            Edit
+
+          </button>
+
+          <!-- Share private recipe -->
+          <button
+            *ngIf="recipe.isPublic !== true"
+            type="button"
+            class="share-btn"
+            (click)="shareRecipe(recipe)">
+
+            Share to Community
+
+          </button>
+
+          <!-- Already shared recipe -->
+          <button
+            *ngIf="recipe.isPublic === true"
+            type="button"
+            disabled>
+
+            Already Shared
+
+          </button>
+
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deleteRecipe(recipe.id)">
+
+            Delete
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Empty state -->
+  <div
+    class="empty-state"
+    *ngIf="recipes.length === 0">
+
+    <h2>No recipes yet!</h2>
+
+    <p>
+      Create your first recipe before sharing it with the Community.
+    </p>
+
+    <button
+      class="add-btn"
+      type="button"
+      (click)="addRecipe()">
+
+      Create Your First Recipe
+
+    </button>
+
+  </div>
+
+</div>

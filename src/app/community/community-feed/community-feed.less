@@ -1,0 +1,576 @@
+
+/* =================================
+   FRESHBITE COMMUNITY PAGE
+================================= */
+
+.community-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 25px 50px;
+  font-family: 'Times New Roman', serif;
+  color: #263D2B;
+  background: #F7F6EF;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* =================================
+   COMMUNITY HEADER
+================================= */
+
+.community-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 38px 40px;
+  margin-bottom: 35px;
+  border-radius: 14px;
+  background: #EEF2E9;
+
+  h1 {
+    color: #263D2B;
+    font-size: 34px;
+    margin: 0 0 12px;
+  }
+
+  p {
+    color: #5B6B5F;
+    font-size: 17px;
+    margin: 0;
+  }
+}
+
+/* Main Buttons */
+
+.share-recipe-btn,
+.submit-review-btn,
+.comments-section button,
+.recipe-author-row .follow-btn {
+  background: #527C60;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #263D2B;
+  }
+}
+
+.share-recipe-btn {
+  white-space: nowrap;
+}
+
+/* =================================
+   SHARE RECIPE FORM
+================================= */
+
+.community-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #FFFFFF;
+  border: 1px solid #DDE5D8;
+  border-radius: 12px;
+
+  label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #263D2B;
+  }
+
+  input:not([type="file"]),
+  textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #DDE5D8;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+  }
+
+  textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  input[type="file"] {
+    display: block;
+    margin-top: 8px;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #527C60;
+    box-shadow: 0 0 0 2px rgba(82, 124, 96, 0.12);
+  }
+
+  button[type="submit"] {
+    background: #527C60;
+    color: #FFFFFF;
+    border: none;
+    font-weight: bold;
+
+    &:hover {
+      background: #263D2B;
+    }
+  }
+
+  button[type="button"] {
+    background: #EEF2E9;
+    color: #263D2B;
+    border: 1px solid #DDE5D8;
+  }
+}
+
+/* Form Validation */
+
+.share-form .error-message {
+  color: #D93025;
+  display: block;
+  font-size: 13px;
+  margin-top: -8px;
+  font-weight: 500;
+}
+
+.share-form input.ng-invalid.ng-touched,
+.share-form textarea.ng-invalid.ng-touched {
+  border: 1px solid #D93025;
+}
+
+/* =================================
+   COMMUNITY FEED
+================================= */
+
+.community-feed {
+  background: transparent;
+  padding: 0;
+  border: none;
+
+  h2 {
+    color: #263D2B;
+    font-size: 27px;
+    margin: 0 0 8px;
+  }
+
+  > p {
+    color: #5B6B5F;
+  }
+}
+
+.feed-heading {
+  margin-bottom: 22px;
+}
+
+/* Empty Feed */
+
+.empty-feed {
+  padding: 50px 20px;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1px solid #DDE5D8;
+  border-radius: 12px;
+
+  h3 {
+    color: #263D2B;
+  }
+
+  p {
+    color: #5B6B5F;
+  }
+}
+
+/* =================================
+   RECIPE GRID
+================================= */
+
+.recipe-posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+  align-items: stretch;
+}
+
+/* Recipe Card */
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  background: #FFFFFF;
+  border: 1px solid #DDE5D8;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(38, 61, 43, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(38, 61, 43, 0.12);
+  }
+}
+
+/* =================================
+   RECIPE IMAGE
+================================= */
+
+.recipe-image {
+  width: 100%;
+  height: 210px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #EEF2E9;
+  overflow: hidden;
+  border-radius: 0;
+  font-size: 55px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+}
+
+/* =================================
+   RECIPE DETAILS
+================================= */
+
+.recipe-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+  min-width: 0;
+
+  h3 {
+    color: #263D2B;
+    font-size: 21px;
+    margin: 0 0 14px;
+  }
+
+  p {
+    color: #5B6B5F;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    color: #263D2B;
+  }
+}
+
+/* Author and Follow */
+
+.recipe-author-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+
+  .recipe-author {
+    margin: 0;
+    color: #527C60;
+    font-weight: bold;
+  }
+
+  .follow-btn {
+    padding: 8px 13px;
+    font-size: 12px;
+    margin: 0;
+  }
+}
+
+/* Ingredients and Instructions */
+
+.recipe-ingredients,
+.recipe-instructions {
+  margin-bottom: 12px;
+
+  strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+}
+
+/* =================================
+   COMPACT RATINGS AND REVIEWS
+================================= */
+
+.rating-section {
+  margin-top: 12px;
+  padding: 10px;
+  background: #F7F6EF;
+  border: 1px solid #DDE5D8;
+  border-radius: 8px;
+
+  h4 {
+    color: #263D2B;
+    margin: 0 0 6px;
+    font-size: 14px;
+  }
+
+  p {
+    color: #5B6B5F;
+    font-size: 12px;
+    margin: 5px 0;
+    line-height: 1.3;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 55px;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #DDE5D8;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: #527C60;
+    }
+  }
+}
+
+/* Star Rating */
+
+.star-rating {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 5px;
+
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 21px;
+    color: #DDE5D8;
+    cursor: pointer;
+
+    &.active {
+      color: #D6A84F;
+    }
+  }
+}
+
+/* Review Buttons */
+
+.write-review-btn {
+  background: #EEF2E9;
+  color: #263D2B;
+  border: 1px solid #DDE5D8;
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: #DDE5D8;
+  }
+}
+
+.submit-review-btn {
+  margin-top: 6px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+/* Review List */
+
+.review-list {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #DDE5D8;
+
+  h4 {
+    font-size: 13px;
+    margin: 0 0 7px;
+  }
+}
+
+.review-item {
+  padding: 8px;
+  background: #FFFFFF;
+  border-radius: 6px;
+  margin-bottom: 6px;
+
+  strong {
+    color: #263D2B;
+    font-size: 12px;
+  }
+
+  p {
+    margin: 4px 0;
+    font-size: 12px;
+  }
+}
+
+.review-stars {
+  margin-top: 3px;
+
+  span {
+    color: #DDE5D8;
+    font-size: 14px;
+
+    &.active {
+      color: #D6A84F;
+    }
+  }
+}
+
+/* =================================
+   RECIPE ACTIONS
+================================= */
+
+.recipe-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+
+  button {
+    background: #FFFFFF;
+    color: #263D2B;
+    border: 1px solid #DDE5D8;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #EEF2E9;
+      border-color: #527C60;
+    }
+
+    &.liked {
+      background: #EEF2E9;
+      color: #527C60;
+      border-color: #527C60;
+    }
+  }
+
+  span {
+    color: #527C60;
+    font-size: 13px;
+  }
+}
+
+/* =================================
+   COMMENTS
+================================= */
+
+.comments-section {
+  margin-top: 12px;
+  padding: 12px;
+  background: #F7F6EF;
+  border: 1px solid #DDE5D8;
+  border-radius: 8px;
+
+  h4 {
+    color: #263D2B;
+    font-size: 14px;
+    margin: 0 0 8px;
+  }
+
+  p {
+    padding: 8px;
+    margin: 6px 0;
+    background: #FFFFFF;
+    border-radius: 7px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 55px;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #DDE5D8;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: #527C60;
+    }
+  }
+
+  button {
+    margin-top: 8px;
+  }
+}
+
+/* Review Form */
+
+.write-review-form {
+  margin-top: 8px;
+
+  button {
+    margin-top: 6px;
+  }
+}
+
+/* =================================
+   RESPONSIVE GRID
+================================= */
+
+@media (max-width: 950px) {
+  .recipe-posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .community-page {
+    padding: 15px;
+  }
+
+  .community-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .recipe-posts {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-image {
+    height: 200px;
+  }
+
+  .recipe-details {
+    padding: 15px;
+  }
+}
